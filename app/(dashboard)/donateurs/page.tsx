@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Search, UserPlus, Mail, Phone, ChevronRight, ChevronLeft } from "lucide-react";
+import { Search, UserPlus, Mail, Phone, ChevronRight, ChevronLeft, Download } from "lucide-react";
 
 interface Donateur {
   id: string;
@@ -76,13 +76,10 @@ export default function DonateursPage() {
           <h1 className="text-xl md:text-2xl font-bold text-slate-800">Donateurs</h1>
           <p className="text-slate-500 text-sm mt-0.5">{total} donateur(s)</p>
         </div>
-        <Link
-          href="/donateurs/nouveau"
-          className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-blue-700 transition-colors shadow-sm"
-        >
-          <UserPlus size={16} />
-          <span>Ajouter</span>
-        </Link>
+        <div className="flex gap-2">
+          <Link href="/api/donateurs/export?format=xlsx" prefetch={false} title="Exporter les donateurs" className="flex items-center gap-2 border border-slate-200 bg-white text-slate-700 px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-50"><Download size={16} /><span className="hidden sm:inline">Exporter</span></Link>
+          <Link href="/donateurs/nouveau" className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-blue-700 transition-colors shadow-sm"><UserPlus size={16} /><span>Ajouter</span></Link>
+        </div>
       </div>
 
       {/* Recherche */}

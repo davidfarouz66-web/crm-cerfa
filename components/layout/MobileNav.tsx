@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, Users, FilePlus, FileText, MoreHorizontal, X, BarChart3, Settings, LogOut, Shield, Tv } from "lucide-react";
+import { LayoutDashboard, Users, FilePlus, FileText, MoreHorizontal, X, BarChart3, Settings, LogOut, Shield, Tv, Link2, Mail } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
 
 const navItems = [
@@ -34,6 +34,14 @@ export default function MobileNav() {
           <Link href="/campagnes" onClick={() => setOpen(false)}
             className="flex items-center gap-3 px-4 py-3.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors border-t border-slate-50">
             <Tv size={17} className="text-slate-400" /> Campagnes
+          </Link>
+          <Link href="/liens-paiement" onClick={() => setOpen(false)}
+            className="flex items-center gap-3 px-4 py-3.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors border-t border-slate-50">
+            <Link2 size={17} className="text-slate-400" /> Liens de paiement
+          </Link>
+          <Link href="/communication" onClick={() => setOpen(false)}
+            className="flex items-center gap-3 px-4 py-3.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors border-t border-slate-50">
+            <Mail size={17} className="text-slate-400" /> Communication
           </Link>
           <Link href="/parametres" onClick={() => setOpen(false)}
             className="flex items-center gap-3 px-4 py-3.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors border-t border-slate-50">

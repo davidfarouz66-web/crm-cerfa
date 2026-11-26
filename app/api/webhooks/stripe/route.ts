@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { prisma } from "@/lib/db";
 import { recordPaidGalaDonation } from "@/lib/gala-donations";
+import { recordFreeDonation } from "@/lib/free-donations";
 import { decryptSecret, encryptSecret, isEncryptedSecret } from "@/lib/secret-store";
 
 export const dynamic = "force-dynamic";
@@ -76,6 +77,21 @@ export async function POST(req: NextRequest) {
         cerfaDemande: meta.cerfaDemande === "true",
         modePaiement: "stripe",
         stripePaymentId: typeof session.payment_intent === "string" ? session.payment_intent : session.id,
+      });
+    }
+
+    if (meta.freeDonation === "true" && meta.paymentLinkId && meta.tenantId === verifiedTenantId) {
+      await recordFreeDonation({
+        paymentLinkId: meta.paymentLinkId,
+        tenantId: verifiedTenantId,
+        amount: Number(meta.montant || 0),
+        frequency: meta.frequence === "mensuel" ? "mensuel" : "ponctuel",
+        email: meta.email || session.customer_details?.email || "",
+        firstName: meta.prenom || null,
+        lastName: meta.nom || null,
+        stripeSessionId: session.id,
+        stripePaymentId: typeof session.payment_intent === "string" ? session.payment_intent : null,
+        stripeSubscriptionId: typeof session.subscription === "string" ? session.subscription : null,
       });
     }
   }

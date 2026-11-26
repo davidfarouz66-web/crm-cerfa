@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard, Users, FilePlus, FileText,
-  BarChart3, Settings, LogOut, Heart, Upload, Shield, Building2, Tv,
+  BarChart3, Settings, LogOut, Heart, Upload, Shield, Building2, Tv, Link2, Mail,
 } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
 
@@ -17,6 +17,8 @@ const navItems = [
   { href: "/recapitulatif", label: "Récapitulatif", icon: BarChart3 },
   { href: "/import", label: "Import CSV", icon: Upload },
   { href: "/campagnes", label: "Campagnes", icon: Tv },
+  { href: "/liens-paiement", label: "Liens de paiement", icon: Link2 },
+  { href: "/communication", label: "Communication", icon: Mail },
   { href: "/parametres", label: "Paramètres", icon: Settings },
 ];
 

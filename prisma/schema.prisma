@@ -97,6 +97,61 @@ model Donateur {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
   cerfas        Cerfa[]
+  donsLibres    DonLibre[]
+}
+
+model LienPaiement {
+  id                String     @id @default(cuid())
+  tenantId          String
+  titre             String     @default("Faire un don")
+  description       String?
+  slug              String     @unique
+  actif             Boolean    @default(true)
+  donPonctuelActif  Boolean    @default(true)
+  donMensuelActif   Boolean    @default(true)
+  dons              DonLibre[]
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+
+  @@index([tenantId])
+}
+
+model DonLibre {
+  id                   String        @id @default(cuid())
+  lienPaiement          LienPaiement @relation(fields: [lienPaiementId], references: [id], onDelete: Cascade)
+  lienPaiementId        String
+  donateur              Donateur?    @relation(fields: [donateurId], references: [id], onDelete: SetNull)
+  donateurId            String?
+  tenantId              String
+  montant               Float
+  frequence             String        @default("ponctuel")
+  email                 String
+  prenom                String?
+  nom                   String?
+  stripeSessionId       String        @unique
+  stripePaymentId       String?       @unique
+  stripeSubscriptionId  String?
+  statut                String        @default("paye")
+  createdAt             DateTime      @default(now())
+
+  @@index([tenantId])
+  @@index([lienPaiementId])
+  @@index([donateurId])
+}
+
+model CampagneEmail {
+  id                 String   @id @default(cuid())
+  tenantId           String
+  objet              String
+  contenu            String
+  destinataires      Int      @default(0)
+  envoyes            Int      @default(0)
+  echecs              Int      @default(0)
+  statut              String   @default("en_cours")
+  createdAt           DateTime @default(now())
+  completedAt         DateTime?
+
+  @@index([tenantId])
 }
 
 model Cerfa {
