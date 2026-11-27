@@ -126,12 +126,26 @@ model DonLibre {
   montant               Float
   frequence             String        @default("ponctuel")
   email                 String
+  type                   String        @default("particulier")
+  civilite              String?
   prenom                String?
   nom                   String?
+  raisonSociale         String?
+  formeJuridique        String?
+  siret                  String?
+  telephone              String?
+  adresse                String?
+  codePostal             String?
+  ville                  String?
+  pays                   String        @default("France")
   stripeSessionId       String        @unique
   stripePaymentId       String?       @unique
   stripeSubscriptionId  String?
   statut                String        @default("paye")
+  cerfaId               String?       @unique
+  cerfa                  Cerfa?        @relation(fields: [cerfaId], references: [id], onDelete: SetNull)
+  cerfaSentAt           DateTime?
+  cerfaError            String?
   createdAt             DateTime      @default(now())
 
   @@index([tenantId])
@@ -176,6 +190,7 @@ model Cerfa {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
   galaDon        DonGala?
+  donLibre       DonLibre?
 }
 
 model Gala {

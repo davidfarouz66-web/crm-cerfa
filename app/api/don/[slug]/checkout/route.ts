@@ -18,11 +18,20 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ slu
   const body = await req.json();
   const amount = Number(body.montant);
   const frequency = body.frequence === "mensuel" ? "mensuel" : "ponctuel";
+  const donorType = body.type === "entreprise" ? "entreprise" : "particulier";
   const email = String(body.email || "").trim().toLowerCase();
+  const requiredAddress = [body.adresse, body.codePostal, body.ville, body.pays].every((value) => String(value || "").trim());
   if (!Number.isFinite(amount) || amount < 1 || amount > 1_000_000) {
     return NextResponse.json({ error: "Le montant doit être compris entre 1 € et 1 000 000 €." }, { status: 400 });
   }
   if (!/^\S+@\S+\.\S+$/.test(email)) return NextResponse.json({ error: "Adresse email invalide." }, { status: 400 });
+  if (!requiredAddress) return NextResponse.json({ error: "L'adresse complète est obligatoire pour établir le CERFA." }, { status: 400 });
+  if (donorType === "particulier" && (!String(body.prenom || "").trim() || !String(body.nom || "").trim())) {
+    return NextResponse.json({ error: "Le prénom et le nom sont obligatoires." }, { status: 400 });
+  }
+  if (donorType === "entreprise" && (!String(body.raisonSociale || "").trim() || !String(body.siret || "").trim())) {
+    return NextResponse.json({ error: "La raison sociale et le SIRET sont obligatoires." }, { status: 400 });
+  }
   if (frequency === "mensuel" && !link.donMensuelActif) return NextResponse.json({ error: "Le don mensuel n'est pas actif." }, { status: 400 });
   if (frequency === "ponctuel" && !link.donPonctuelActif) return NextResponse.json({ error: "Le don ponctuel n'est pas actif." }, { status: 400 });
 
@@ -43,8 +52,18 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ slu
     montant: String(amount),
     frequence: frequency,
     email,
+    type: donorType,
+    civilite: String(body.civilite || "M").trim(),
     prenom: String(body.prenom || "").trim(),
     nom: String(body.nom || "").trim(),
+    raisonSociale: String(body.raisonSociale || "").trim(),
+    formeJuridique: String(body.formeJuridique || "").trim(),
+    siret: String(body.siret || "").trim(),
+    telephone: String(body.telephone || "").trim(),
+    adresse: String(body.adresse || "").trim(),
+    codePostal: String(body.codePostal || "").trim(),
+    ville: String(body.ville || "").trim(),
+    pays: String(body.pays || "France").trim(),
   };
   const session = await stripe.checkout.sessions.create({
     mode: frequency === "mensuel" ? "subscription" : "payment",
