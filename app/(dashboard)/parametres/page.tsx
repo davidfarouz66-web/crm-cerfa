@@ -1,5 +1,7 @@
 "use client";
 
+import StripeConnectPanel from "@/components/StripeConnectPanel";
+
 import { useEffect, useRef, useState } from "react";
 import { Loader2, Save, Building2, Upload, ImageIcon, Hash, ShieldCheck, AlertTriangle, Lock, UserCog, CreditCard, Eye, EyeOff } from "lucide-react";
 import Image from "next/image";
@@ -123,6 +125,7 @@ export default function ParametresPage() {
   const [errorCompte, setErrorCompte] = useState("");
 
   // Paiements
+  const [stripeConnectExists, setStripeConnectExists] = useState(false);
   const [stripeEnabled, setStripeEnabled] = useState(false);
   const [stripePublicKey, setStripePublicKey] = useState("");
   const [stripeSecretKey, setStripeSecretKey] = useState("");
@@ -132,6 +135,7 @@ export default function ParametresPage() {
   const [gcEnabled, setGcEnabled] = useState(false);
   const [gcStatus, setGcStatus] = useState<GoCardlessStatus | null>(null);
   const [savingPaiements, setSavingPaiements] = useState(false);
+  const [errorPaiements, setErrorPaiements] = useState("");
   const [savedPaiements, setSavedPaiements] = useState("");
 
   useEffect(() => {
@@ -141,6 +145,7 @@ export default function ParametresPage() {
       setLoading(false);
     });
     fetch("/api/reglages/paiements").then(r => r.json()).then(d => {
+      setStripeConnectExists(d.stripe_connect_exists === "true");
       setStripeEnabled(d.stripe_enabled === "true");
       setStripePublicKey(d.stripe_public_key || "");
       setStripeSecretKey("");
@@ -220,7 +225,8 @@ export default function ParametresPage() {
   async function handleSubmitPaiements(e: React.FormEvent) {
     e.preventDefault();
     setSavingPaiements(true);
-    await fetch("/api/reglages/paiements", {
+    setErrorPaiements("");
+    const res = await fetch("/api/reglages/paiements", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -231,6 +237,7 @@ export default function ParametresPage() {
         gocardless_enabled: String(gcEnabled),
       }),
     });
+    if (!res.ok) { setSavingPaiements(false); setErrorPaiements("Les réglages n’ont pas été enregistrés. Vérifiez vos droits et réessayez."); return; }
     setStripeConfigured(prev => prev || !!stripeSecretKey.trim());
     setStripeWebhookConfigured(prev => prev || !!stripeWebhookSecret.trim());
     setStripeSecretKey("");
@@ -547,12 +554,13 @@ export default function ParametresPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-semibold text-slate-800">Stripe</p>
-                <p className="text-xs text-slate-400">Paiement par carte · ~1.5% de frais</p>
+                <p className="text-xs text-slate-400">Paiement par carte · frais selon votre contrat Stripe</p>
               </div>
               <Toggle checked={stripeEnabled} onChange={setStripeEnabled} />
             </div>
-            {stripeEnabled && (
-              <div className="space-y-3 pt-2 border-t border-slate-100">
+            <StripeConnectPanel />
+            {stripeEnabled && !stripeConnectExists && (
+              <details className="space-y-3 pt-2 border-t border-slate-100"><summary className="cursor-pointer text-sm text-slate-500">Configuration manuelle existante</summary>
                 <div className={`rounded-xl px-3 py-2 text-xs border ${
                   stripeConfigured
                     ? "bg-emerald-50 border-emerald-200 text-emerald-700"
@@ -560,7 +568,7 @@ export default function ParametresPage() {
                 }`}>
                   {stripeConfigured
                     ? `Stripe prêt pour créer des paiements${stripeWebhookConfigured ? " · webhook configuré" : " · webhook à ajouter"}`
-                    : "Stripe est préparé dans le CRM. Il suffira d'ajouter les clés du compte Stripe pour lancer les paiements carte."}
+                    : "Configuration manuelle historique (facultative si vous utilisez la connexion Stripe ci-dessus)."}
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">Clé publique</label>
@@ -579,9 +587,9 @@ export default function ParametresPage() {
                   Webhook à créer dans Stripe : <span className="font-mono">https://www.trouma-pro.fr/api/webhooks/stripe</span>
                 </div>
                 <div className="bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-xs text-amber-700">
-                  Tu peux activer ce bloc maintenant sans compte Stripe. Les paiements carte resteront en attente de connexion tant que la clé secrète n&apos;est pas renseignée.
+                  Cette configuration est réservée aux comptes déjà raccordés manuellement. Pour une nouvelle association, utilisez le bouton Connecter Stripe.
                 </div>
-              </div>
+              </details>
             )}
           </div>
 
@@ -642,6 +650,7 @@ export default function ParametresPage() {
             )}
           </div>
 
+          {errorPaiements && <p role="alert" className="text-sm text-red-700">{errorPaiements}</p>}
           {savedPaiements && <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 rounded-xl text-sm">✓ {savedPaiements}</div>}
 
           <button type="submit" disabled={savingPaiements}

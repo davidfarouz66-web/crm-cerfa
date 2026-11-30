@@ -44,7 +44,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   });
   if (!gala) return NextResponse.json({ error: "Introuvable" }, { status: 404 });
 
-  const [settings, gcConnection, association] = await Promise.all([
+  const [settings, gcConnection, association, stripeConnection] = await Promise.all([
     prisma.settings.findMany({
       where: {
         tenantId: gala.tenantId,
@@ -67,6 +67,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
         organismeEligibleMecenat: true,
       },
     }),
+    prisma.stripeConnection.findUnique({ where: { tenantId: gala.tenantId } }),
   ]);
   const values = Object.fromEntries(settings.map((s) => [s.key, s.value]));
 
@@ -84,7 +85,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
       organismeEligibleMecenat: association.organismeEligibleMecenat,
     } : null,
     paymentMethods: {
-      stripeReady: values.stripe_enabled === "true" && !!values.stripe_secret_key,
+      stripeReady: values.stripe_enabled === "true" && (stripeConnection ? stripeConnection.status === "connected" && stripeConnection.livemode === (process.env.STRIPE_CONNECT_MODE === "live") && stripeConnection.chargesEnabled && stripeConnection.payoutsEnabled : !!values.stripe_secret_key),
       gocardlessReady: values.gocardless_enabled === "true" && (gcConnection?.status === "connected" || !!process.env.GOCARDLESS_ACCESS_TOKEN),
     },
   });

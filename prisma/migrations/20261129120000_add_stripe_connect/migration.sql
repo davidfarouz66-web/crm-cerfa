@@ -1,0 +1,18 @@
+CREATE TABLE "StripeConnection" (
+ "tenantId" TEXT NOT NULL PRIMARY KEY,
+ "accountId" TEXT NOT NULL UNIQUE,
+ "livemode" BOOLEAN NOT NULL,
+ "status" TEXT NOT NULL DEFAULT 'connected',
+ "chargesEnabled" BOOLEAN NOT NULL DEFAULT false,
+ "payoutsEnabled" BOOLEAN NOT NULL DEFAULT false,
+ "connectedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ "updatedAt" TIMESTAMP(3) NOT NULL
+);
+CREATE TABLE "StripeOAuthState" (
+ "tenantId" TEXT NOT NULL PRIMARY KEY,
+ "userId" TEXT NOT NULL,
+ "stateHash" TEXT NOT NULL UNIQUE,
+ "expiresAt" TIMESTAMP(3) NOT NULL
+);
+ALTER TABLE "StripeConnection" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "StripeOAuthState" ENABLE ROW LEVEL SECURITY;

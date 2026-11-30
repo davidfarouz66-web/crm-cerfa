@@ -4,7 +4,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { createGoCardlessPaymentLink } from "@/lib/gocardless";
 import { getPublicBaseUrl, getPublicDonationUrl } from "@/lib/public-url";
-import Stripe from "stripe";
+import { stripePaymentContext } from "@/lib/stripe-connect";
 import { decryptSecret, encryptSecret, isEncryptedSecret } from "@/lib/secret-store";
 import { checkRateLimit, requestIp } from "@/lib/rate-limit";
 
@@ -125,31 +125,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     }
   }
 
-  const stripeSettings = await prisma.settings.findMany({
-    where: {
-      tenantId: gala.tenantId,
-      key: { in: ["stripe_enabled", "stripe_secret_key"] },
-    },
-  });
-  const stripeValues = Object.fromEntries(stripeSettings.map((s) => [s.key, s.value]));
-
-  if (stripeValues.stripe_enabled !== "true") {
-    return NextResponse.json({ error: "Paiement par carte non activé" }, { status: 400 });
-  }
-  if (!stripeValues.stripe_secret_key) {
-    return NextResponse.json({
-      error: "Stripe est prêt dans le CRM, mais il manque encore la clé secrète du compte Stripe.",
-    }, { status: 400 });
-  }
-
-  const stripeSecretKey = decryptSecret(stripeValues.stripe_secret_key);
-  if (!isEncryptedSecret(stripeValues.stripe_secret_key)) {
-    await prisma.settings.update({
-      where: { tenantId_key: { tenantId: gala.tenantId, key: "stripe_secret_key" } },
-      data: { value: encryptSecret(stripeValues.stripe_secret_key) },
-    });
-  }
-  const stripe = new Stripe(stripeSecretKey);
+  let context;
+  try { context = await stripePaymentContext(gala.tenantId); }
+  catch { return NextResponse.json({ error: "Le paiement Stripe est indisponible. L’association doit vérifier sa connexion Stripe." }, { status: 400 }); }
+  const { stripe, options } = context;
 
   const session = await stripe.checkout.sessions.create({
     payment_method_types: ["card"],
@@ -190,7 +169,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       ville: body.ville || "",
       cerfaDemande: cerfaDemande ? "true" : "false",
     },
-  });
+  }, options);
 
   return NextResponse.json({ url: session.url });
 }

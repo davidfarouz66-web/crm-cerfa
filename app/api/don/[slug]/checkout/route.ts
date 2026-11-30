@@ -1,9 +1,8 @@
 export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from "next/server";
-import Stripe from "stripe";
+import { stripePaymentContext } from "@/lib/stripe-connect";
 import { prisma } from "@/lib/db";
-import { decryptSecret } from "@/lib/secret-store";
 import { checkRateLimit, requestIp } from "@/lib/rate-limit";
 import { getPublicBaseUrl } from "@/lib/public-url";
 
@@ -35,15 +34,11 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ slu
   if (frequency === "mensuel" && !link.donMensuelActif) return NextResponse.json({ error: "Le don mensuel n'est pas actif." }, { status: 400 });
   if (frequency === "ponctuel" && !link.donPonctuelActif) return NextResponse.json({ error: "Le don ponctuel n'est pas actif." }, { status: 400 });
 
-  const settings = await prisma.settings.findMany({
-    where: { tenantId: link.tenantId, key: { in: ["stripe_enabled", "stripe_secret_key"] } },
-  });
-  const values = Object.fromEntries(settings.map((setting) => [setting.key, setting.value]));
-  if (values.stripe_enabled !== "true" || !values.stripe_secret_key) {
-    return NextResponse.json({ error: "Le paiement Stripe n'est pas encore configuré." }, { status: 400 });
-  }
+  let context;
+  try { context = await stripePaymentContext(link.tenantId); }
+  catch { return NextResponse.json({ error: "Le paiement Stripe est indisponible. L’association doit vérifier sa connexion Stripe." }, { status: 400 }); }
+  const { stripe, options } = context;
 
-  const stripe = new Stripe(decryptSecret(values.stripe_secret_key));
   const origin = getPublicBaseUrl();
   const metadata = {
     tenantId: link.tenantId,
@@ -84,6 +79,6 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ slu
     subscription_data: frequency === "mensuel" ? { metadata } : undefined,
     success_url: `${origin}/don/${slug}/merci`,
     cancel_url: `${origin}/don/${slug}`,
-  });
+  }, options);
   return NextResponse.json({ url: session.url });
 }

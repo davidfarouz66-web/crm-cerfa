@@ -1,9 +1,10 @@
+import { requirePaymentAdmin, sameOrigin } from "@/lib/stripe-connect";
 export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { requireTenant, rejectIfReadOnly } from "@/lib/tenant";
+import { requireTenant } from "@/lib/tenant";
 import { encryptSecret, isEncryptedSecret } from "@/lib/secret-store";
 
 const KEYS = [
@@ -37,6 +38,8 @@ export async function GET() {
     .filter((s) => SECRET_KEYS.has(s.key) && s.value && !isEncryptedSecret(s.value))
     .map((s) => prisma.settings.update({ where: { id: s.id }, data: { value: encryptSecret(s.value) } }));
   if (migrations.length) await prisma.$transaction(migrations);
+  const stripeConnection = await prisma.stripeConnection.findUnique({ where: { tenantId: t.tenantId } });
+  result.stripe_connect_exists = String(!!stripeConnection);
   result.stripe_configured = String(!!result.stripe_secret_key);
   result.stripe_webhook_configured = String(!!(result.stripe_webhook_secret || process.env.STRIPE_WEBHOOK_SECRET));
   result.stripe_ready = String(result.stripe_enabled === "true" && !!result.stripe_secret_key);
@@ -52,10 +55,9 @@ export async function GET() {
 export async function PUT(req: Request) {
   const session = await getServerSession(authOptions);
   if (!session) return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
-  const t = await requireTenant();
+  const t = await requirePaymentAdmin();
   if (t instanceof NextResponse) return t;
-  const ro = rejectIfReadOnly(t);
-  if (ro) return ro;
+  if (!sameOrigin(req)) return NextResponse.json({ error: "Origine invalide." }, { status: 403 });
 
   const body = await req.json();
 

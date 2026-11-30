@@ -1,5 +1,7 @@
 "use client";
 
+import StripeConnectPanel from "@/components/StripeConnectPanel";
+
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -52,6 +54,7 @@ export default function ReglagesPage() {
   const [errorCompte, setErrorCompte] = useState("");
 
   // Paiements
+  const [stripeConnectExists, setStripeConnectExists] = useState(false);
   const [stripeEnabled, setStripeEnabled] = useState(false);
   const [stripePublicKey, setStripePublicKey] = useState("");
   const [stripeSecretKey, setStripeSecretKey] = useState("");
@@ -62,6 +65,7 @@ export default function ReglagesPage() {
 
   useEffect(() => {
     fetch("/api/reglages/paiements").then(r => r.json()).then(d => {
+      setStripeConnectExists(d.stripe_connect_exists === "true");
       setStripeEnabled(d.stripe_enabled === "true");
       setStripePublicKey(d.stripe_public_key || "");
       setStripeSecretKey("");
@@ -221,14 +225,15 @@ export default function ReglagesPage() {
               </div>
               <div>
                 <p className="text-sm font-semibold text-slate-800">Stripe</p>
-                <p className="text-xs text-slate-400">Paiement par carte · ~1.5% de frais</p>
+                <p className="text-xs text-slate-400">Paiement par carte · frais selon votre contrat Stripe</p>
               </div>
             </div>
             <Toggle checked={stripeEnabled} onChange={setStripeEnabled} />
           </div>
 
-          {stripeEnabled && (
-            <div className="space-y-3 pt-2 border-t border-slate-100">
+            <StripeConnectPanel />
+          {stripeEnabled && !stripeConnectExists && (
+            <details className="space-y-3 pt-2 border-t border-slate-100"><summary className="cursor-pointer text-sm text-slate-500">Configuration manuelle existante</summary>
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Clé publique</label>
                 <input type="text" value={stripePublicKey} onChange={e => setStripePublicKey(e.target.value)}
@@ -242,7 +247,7 @@ export default function ReglagesPage() {
               <div className="bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-xs text-amber-700">
                 Nécessite un compte Stripe avec SIRET et RIB professionnel.
               </div>
-            </div>
+            </details>
           )}
         </div>
 
