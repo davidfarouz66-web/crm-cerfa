@@ -8,6 +8,7 @@ import { generateNumeroCerfa } from "@/lib/utils";
 type PaidGalaDonationInput = {
   galaId: string;
   montant: number;
+  ambassadorId?:string;
   nomAffiche?: string | null;
   anonyme?: boolean;
   message?: string | null;
@@ -187,9 +188,11 @@ export async function recordPaidGalaDonation(input: PaidGalaDonationInput) {
     }
   }
 
+  const ambassador = input.ambassadorId ? await prisma.ambassador.findFirst({where:{id:input.ambassadorId,galaId:input.galaId},select:{id:true}}) : null;
   const don = await prisma.donGala.create({
     data: {
       galaId: input.galaId,
+      ambassadorId:ambassador?.id,
       montant: input.montant,
       nomAffiche: input.nomAffiche || null,
       anonyme: !!input.anonyme,

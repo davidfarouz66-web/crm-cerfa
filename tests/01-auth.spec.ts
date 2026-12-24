@@ -4,7 +4,7 @@ import { login, TEST_EMAIL } from "./helpers/auth";
 test.describe("Authentification", () => {
   test("affiche la page de connexion", async ({ page }) => {
     await page.goto("/login");
-    await expect(page.getByText("Trouma Pro", { exact: true })).toBeVisible();
+    await expect(page.getByRole("img", { name: "Trouma Pro", exact: true })).toBeVisible();
     await expect(page.getByText("Gestion des dons & reçus fiscaux")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Connexion" })).toBeVisible();
     await expect(page.locator('input[type="email"]')).toBeVisible();

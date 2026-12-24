@@ -3,7 +3,7 @@ builder = "nixpacks"
 buildCommand = "npm run build"
 
 [deploy]
-startCommand = "npx prisma migrate deploy && npm start"
+startCommand = "node scripts/migrate-if-database-url.mjs && npm start"
 restartPolicyType = "on_failure"
 
 [environments.production.variables]

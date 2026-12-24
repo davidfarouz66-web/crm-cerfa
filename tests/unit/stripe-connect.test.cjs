@@ -101,3 +101,12 @@ test('connection start rejects cross-origin requests and stores a hashed, expiri
  assert.equal(url.origin,'https://connect.stripe.com');assert.equal(url.searchParams.get('scope'),'read_write');assert.equal(url.searchParams.get('redirect_uri'),origin+'/api/stripe/callback');
  const nonce=url.searchParams.get('state');assert.equal(stored.create.stateHash,require('crypto').createHash('sha256').update(nonce).digest('hex'));assert.equal(stored.create.tenantId,'asso-a');assert.match(res.headers.get('set-cookie'),/HttpOnly/);assert.match(res.headers.get('set-cookie'),/Secure/);assert.match(res.headers.get('set-cookie'),/SameSite=lax/);
 });
+test("un remboursement conserve son cumul et le reçu du bon espace",async()=>{
+ let saved;
+ const {recordStripeEvent}=load('lib/stripe-events.ts',{'@/lib/db':{prisma:{
+ donLibre:{findFirst:async({where})=>where.tenantId==="demo"&&where.stripePaymentId==="pi_test"?{cerfaId:"c"}:null},
+ paymentAlert:{upsert:async({create})=>{saved??=create},updateMany:async({where,data})=>{if(saved.cents<where.cents.lt)Object.assign(saved,data)}}}},
+ '@/lib/gala-donations':{},'@/lib/free-donations':{}});
+ for(const amount_refunded of [500,1000,500,1000])await recordStripeEvent({type:"charge.refunded",data:{object:{currency:"eur",amount_refunded,id:"ch1",payment_intent:"pi_test"}}},"demo");
+ assert.equal(saved.cents,1000);assert.equal(saved.receiptId,"c");assert.equal(saved.tenantId,"demo");
+});

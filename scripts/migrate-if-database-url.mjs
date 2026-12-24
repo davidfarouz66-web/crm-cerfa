@@ -1,5 +1,12 @@
 import { spawnSync } from "node:child_process";
 
+// En prévisualisation, la base peut être partagée avec la production.
+if (process.env.VERCEL_ENV === "preview" ||
+    [process.env.VERCEL_GIT_COMMIT_REF, process.env.RAILWAY_GIT_BRANCH].includes("trouma-pro-v2-20261224")) {
+  console.log("Migration ignorée sur la branche de validation.");
+  process.exit(0);
+}
+
 const databaseUrl = process.env.DIRECT_URL || process.env.DATABASE_URL;
 
 if (!databaseUrl || databaseUrl === "[SENSITIVE]") {

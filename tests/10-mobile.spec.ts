@@ -26,11 +26,29 @@ test.describe("Mobile — Navigation", () => {
     await page.goto("/dashboard");
     const moreBtn = page.locator("nav.mobile-nav button").last();
     await moreBtn.click();
-    // Le menu contextuel apparaît
-    await expect(page.getByText("Bilan")).toBeVisible({ timeout: 3000 });
-    // Cibler le lien Paramètres dans le menu contextuel (pas la sidebar)
-    await expect(page.getByRole("menu").getByText("Paramètres")).toBeVisible();
-    await expect(page.getByRole("menu").getByText("Déconnexion")).toBeVisible();
+    const drawer = page.getByRole("dialog", { name: "Menu supplémentaire" });
+    for (const label of ["Bilan", "Campagnes", "Liens de paiement", "Communication", "Import CSV", "Paramètres", "Déconnexion"]) {
+      await expect(drawer.getByText(label, { exact: true })).toBeVisible();
+    }
+    await expect.poll(async () => drawer.evaluate(el => Math.abs(el.getBoundingClientRect().right - innerWidth))).toBeLessThan(1);
+    const box = await drawer.boundingBox();
+    expect(box!.x).toBeGreaterThan(0);
+    expect(box!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1);
+    await drawer.getByRole("button", { name: "Fermer le menu" }).click();
+    await expect(drawer).toBeHidden();
+    await moreBtn.click();
+    await page.touchscreen.tap(8, 130);
+    await expect(drawer).toBeHidden();
+  });
+
+  test("le volet reste utilisable en paysage", async ({ page }) => {
+    await page.setViewportSize({width: 700, height: 330});
+    await page.getByRole("button", {name: "Ouvrir le menu Plus"}).click();
+    const drawer = page.getByRole("dialog");
+    await drawer.getByText("Déconnexion").scrollIntoViewIfNeeded();
+    await expect(drawer.getByText("Déconnexion")).toBeInViewport();
+    await page.keyboard.press("Escape");
+    await expect(drawer).toBeHidden();
   });
 
   test("navigation mobile vers Donateurs fonctionne", async ({ page }) => {
@@ -61,7 +79,7 @@ test.describe("Mobile — Navigation", () => {
   test("navigation mobile vers Paramètres via menu '...'", async ({ page }) => {
     await page.goto("/dashboard");
     await page.locator("nav.mobile-nav button").last().click();
-    await page.getByRole("menu").getByText("Paramètres").click();
+    await page.getByRole("dialog").getByText("Paramètres").click();
     await expect(page).toHaveURL(/parametres/);
   });
 });
@@ -123,7 +141,7 @@ test.describe("Mobile — Mise en page", () => {
 test.describe("Mobile — Authentification", () => {
   test("la page de connexion s'affiche correctement sur mobile", async ({ page }) => {
     await page.goto("/login");
-    await expect(page.getByText("Trouma Pro", { exact: true })).toBeVisible();
+    await expect(page.getByRole("img", { name: "Trouma Pro", exact: true })).toBeVisible();
     await expect(page.locator('input[type="email"]')).toBeVisible();
     await expect(page.locator('input[type="password"]')).toBeVisible();
     await expect(page.locator('button[type="submit"]')).toBeVisible();

@@ -1,10 +1,10 @@
+import BrandMark from "@/components/BrandMark";
 import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
   CreditCard,
   FileText,
-  Heart,
   Landmark,
   MailCheck,
   QrCode,
@@ -45,14 +45,12 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <section className="bg-white border-b border-slate-200">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm">
-              <Heart size={20} />
-            </span>
-            <span className="whitespace-nowrap text-base font-bold text-slate-900 sm:text-lg">Trouma Pro</span>
+            <BrandMark width={198} />
           </Link>
-          <div className="flex items-center gap-2">
+          <div className="flex w-full items-center justify-between gap-2 sm:w-auto">
+            <Link href="/espace-donateur" className="text-sm font-bold text-teal-800">Mes CERFA</Link>
             <Link
               href="/login"
               className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 sm:px-4"

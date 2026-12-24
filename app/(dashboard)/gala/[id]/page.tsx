@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { Loader2, Save, ArrowLeft, Monitor, Smartphone, QrCode, Link2, FileDown, ImageIcon, Upload, X } from "lucide-react";
 import { CANONICAL_PUBLIC_ORIGIN } from "@/lib/public-url";
 
 interface Gala {
-  id: string; titre: string; description: string | null; logoUrl: string | null; videoUrl: string | null;
+  alias?:string; id: string; titre: string; description: string | null; logoUrl: string | null; videoUrl: string | null;
   objectif: number; dateEvenement: string; lieu: string | null; typeProjet: string;
   couleurPrimaire: string; couleurSecondaire: string;
   promesseEnabled: boolean; mensualiteEnabled: boolean;
@@ -22,13 +23,6 @@ const PROJECT_TYPES = [
   { value: "panier_repas", label: "Paniers repas" },
   { value: "fetes", label: "Fêtes" },
   { value: "urgence", label: "Urgences" },
-];
-
-const MENSUALITE_OPTIONS = [
-  { value: "2", label: "2 fois" },
-  { value: "3", label: "3 fois" },
-  { value: "6", label: "6 fois" },
-  { value: "12", label: "12 fois" },
 ];
 
 async function readJsonResponse(res: Response) {
@@ -63,11 +57,6 @@ export default function GalaDetailPage() {
   const [couleurSecondaire, setCouleurSecondaire] = useState("#ffffff");
   const [actif, setActif] = useState(false);
   const [promesseEnabled, setPromesseEnabled] = useState(false);
-  const [mensualiteEnabled, setMensualiteEnabled] = useState(false);
-  const [mensualiteOptions, setMensualiteOptions] = useState<string[]>(["2", "3", "6", "12"]);
-  const [mensualiteDebutMode, setMensualiteDebutMode] = useState<"immediat" | "date">("immediat");
-  const [mensualiteDebutDate, setMensualiteDebutDate] = useState("");
-
   useEffect(() => {
     fetch(`/api/gala/${id}`)
       .then(async r => {
@@ -94,37 +83,26 @@ export default function GalaDetailPage() {
         setCouleurSecondaire(g.couleurSecondaire);
         setActif(g.actif);
         setPromesseEnabled(g.promesseEnabled);
-        setMensualiteEnabled(g.mensualiteEnabled);
-        setMensualiteOptions(g.mensualiteOptions ? g.mensualiteOptions.split(",") : ["2", "3", "6", "12"]);
-        setMensualiteDebutMode(g.mensualiteDebutMode as "immediat" | "date");
-        setMensualiteDebutDate(g.mensualiteDebutDate ? g.mensualiteDebutDate.slice(0, 10) : "");
         setError("");
       })
       .catch(e => setError(e instanceof Error ? e.message : "Chargement de la campagne impossible"));
   }, [id, router]);
 
-  function toggleMensualite(val: string) {
-    setMensualiteOptions(prev =>
-      prev.includes(val) ? prev.filter(v => v !== val) : [...prev, val]
-    );
-  }
-
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
-    await fetch(`/api/gala/${id}`, {
+    setError("");
+    const response=await fetch(`/api/gala/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         titre, description, logoUrl: campaignImageUrl, videoUrl, objectif, dateEvenement, lieu, typeProjet,
         couleurPrimaire, couleurSecondaire, actif,
-        promesseEnabled, mensualiteEnabled,
-        mensualiteOptions: mensualiteOptions.join(","),
-        mensualiteDebutMode,
-        mensualiteDebutDate: mensualiteDebutMode === "date" && mensualiteDebutDate ? mensualiteDebutDate : null,
+        promesseEnabled,
       }),
-    });
+    }).catch(()=>null);
     setSaving(false);
+    if(!response?.ok){setError("Enregistrement impossible.");return;}
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
   }
@@ -155,7 +133,7 @@ export default function GalaDetailPage() {
   ) : <div className="flex justify-center py-24"><div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" /></div>;
 
   const publicOrigin = CANONICAL_PUBLIC_ORIGIN;
-  const donUrl = `${publicOrigin}/campagnes/${id}/don`;
+  const donUrl = gala.alias ? publicOrigin+"/c/"+gala.alias : `${publicOrigin}/campagnes/${id}/don`;
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(donUrl)}`;
   const fmt = (n: number) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
   const pct = Math.min(100, Math.round((gala.totalCollecte / gala.objectif) * 100));
@@ -198,6 +176,7 @@ export default function GalaDetailPage() {
         </div>
       </div>
 
+      <div className="mb-6 rounded-2xl bg-teal-950 text-white p-5"><h2 className="text-xl font-bold mb-3">Collecte et gala</h2><div className="flex flex-wrap gap-2">{["Présentation","Ambassadeurs","Invités","Plan de table","Promesses"].map(name=><Link className="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-lg text-sm" key={name} href={"/studio/"+id+"#"+name}>{name}</Link>)}</div></div>
       {/* QR code + lien */}
       <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 mb-6">
         <h2 className="text-sm font-semibold text-slate-700 mb-4 flex items-center gap-2"><QrCode size={16} /> Lien & QR code de don</h2>
@@ -321,67 +300,7 @@ export default function GalaDetailPage() {
           </label>
         </div>
 
-        {/* Paiement en plusieurs fois */}
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 space-y-4">
-          <label className="flex items-start gap-3 cursor-pointer">
-            <input type="checkbox" checked={mensualiteEnabled} onChange={e => setMensualiteEnabled(e.target.checked)} className="w-4 h-4 mt-0.5" />
-            <div>
-              <p className="text-sm font-semibold text-slate-700">Activer le paiement en plusieurs fois</p>
-              <p className="text-xs text-slate-400 mt-0.5">Le donateur peut étaler son don sur plusieurs mois via prélèvement automatique Stripe.</p>
-            </div>
-          </label>
-
-          {mensualiteEnabled && (
-            <div className="space-y-4 pl-7 border-l-2 border-slate-100">
-              <div>
-                <p className="text-xs font-semibold text-slate-600 mb-2">Échéances proposées</p>
-                <div className="flex gap-2 flex-wrap">
-                  {MENSUALITE_OPTIONS.map(opt => (
-                    <button key={opt.value} type="button" onClick={() => toggleMensualite(opt.value)}
-                      className="px-4 py-2 rounded-xl text-sm font-semibold transition-all"
-                      style={mensualiteOptions.includes(opt.value)
-                        ? { backgroundColor: couleurPrimaire, color: "#fff" }
-                        : { backgroundColor: "#f1f5f9", color: "#334155" }}>
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <p className="text-xs font-semibold text-slate-600 mb-2">Date de début des prélèvements</p>
-                <div className="space-y-2">
-                  <label className="flex items-center gap-3 cursor-pointer">
-                    <input type="radio" name="debutMode" value="immediat"
-                      checked={mensualiteDebutMode === "immediat"}
-                      onChange={() => setMensualiteDebutMode("immediat")} className="w-4 h-4" />
-                    <div>
-                      <p className="text-sm text-slate-700 font-medium">Immédiatement</p>
-                      <p className="text-xs text-slate-400">1er prélèvement au moment du don, puis le 1er de chaque mois suivant</p>
-                    </div>
-                  </label>
-                  <label className="flex items-center gap-3 cursor-pointer">
-                    <input type="radio" name="debutMode" value="date"
-                      checked={mensualiteDebutMode === "date"}
-                      onChange={() => setMensualiteDebutMode("date")} className="w-4 h-4" />
-                    <div className="flex-1">
-                      <p className="text-sm text-slate-700 font-medium">Date fixe</p>
-                      <p className="text-xs text-slate-400">Tous les prélèvements démarrent à la même date</p>
-                    </div>
-                  </label>
-                  {mensualiteDebutMode === "date" && (
-                    <div className="sm:ml-7">
-                      <input type="date" value={mensualiteDebutDate} onChange={e => setMensualiteDebutDate(e.target.value)}
-                        min={new Date().toISOString().split("T")[0]}
-                        className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-
+        {error&&<p role="alert">{error}</p>}
         <button type="submit" disabled={saving}
           className="w-full py-4 rounded-2xl font-bold text-white flex items-center justify-center gap-2 transition-all disabled:opacity-50"
           style={{ backgroundColor: couleurPrimaire }}>

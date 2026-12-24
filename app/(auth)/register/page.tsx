@@ -1,8 +1,9 @@
 "use client";
 
+import BrandMark from "@/components/BrandMark";
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle, FileCheck2, Heart, Loader2, ShieldCheck } from "lucide-react";
+import { CheckCircle, FileCheck2, Loader2, ShieldCheck } from "lucide-react";
 
 const inputClass = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100";
 const labelClass = "mb-1.5 block text-sm font-medium text-slate-700";
@@ -39,17 +40,14 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 px-4 py-8 md:py-12">
+    <main className="min-h-screen bg-[#faf6f0] px-4 py-8 md:py-12">
       <div className="mx-auto max-w-4xl">
         <header className="mb-7 text-center text-white">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-lg bg-blue-600 shadow-lg">
-            <Heart size={26} aria-hidden="true" />
-          </div>
-          <h1 className="text-3xl font-bold">Trouma Pro</h1>
-          <p className="mt-2 text-slate-300">Demande d’ouverture d’un espace CERFA</p>
+          <h1 className="flex justify-center"><BrandMark width={288} /></h1>
+          <p className="text-slate-600">Demande d’ouverture d’un espace CERFA</p>
         </header>
 
-        <div className="overflow-hidden rounded-lg bg-white shadow-2xl">
+        <div className="overflow-hidden rounded-lg bg-white shadow-lg shadow-stone-900/5 border border-stone-200">
           {done ? (
             <div className="px-6 py-14 text-center md:px-12">
               <CheckCircle size={52} className="mx-auto mb-4 text-emerald-600" aria-hidden="true" />
@@ -57,7 +55,7 @@ export default function RegisterPage() {
               <p className="mx-auto mt-3 max-w-xl text-slate-600">
                 Votre demande et vos justificatifs vont être examinés manuellement. Votre compte restera en attente et aucun reçu fiscal ne pourra être émis avant validation.
               </p>
-              <Link href="/login" className="mt-7 inline-flex rounded-lg bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700">
+              <Link href="/login" className="mt-7 inline-flex rounded-lg bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-[#8b3519]">
                 Revenir à la connexion
               </Link>
             </div>
@@ -141,7 +139,7 @@ export default function RegisterPage() {
                   <CheckField name="attestationResponsabilite">Je reconnais que l’organisme demeure seul responsable de son éligibilité fiscale et de la conformité des reçus émis. Je m’engage à signaler toute modification de situation.</CheckField>
                 </div>
                 {error && <div role="alert" className="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
-                <button type="submit" disabled={loading} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60">
+                <button type="submit" disabled={loading} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-[#8b3519] disabled:cursor-not-allowed disabled:opacity-60">
                   {loading && <Loader2 size={18} className="animate-spin" aria-hidden="true" />}
                   {loading ? "Transmission du dossier…" : "Transmettre mon dossier"}
                 </button>

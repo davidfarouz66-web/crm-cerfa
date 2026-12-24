@@ -265,7 +265,7 @@ export default function ParametresPage() {
     <div className="p-4 md:p-8 max-w-2xl mx-auto">
       <h1 className="text-xl font-bold text-slate-800 mb-6">Paramètres</h1>
 
-      {/* Onglets */}
+      {process.env.NEXT_PUBLIC_DEMO==="1"&&<a href="/offres" className="block rounded-xl p-4 bg-teal-50 text-teal-900 mb-4 font-semibold">Comparer les abonnements · Simulation →</a>}
       <div className="flex gap-1 bg-slate-100 rounded-xl p-1 mb-6">
         {TABS.map(t => {
           const Icon = t.icon;

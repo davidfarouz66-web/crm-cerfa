@@ -4,7 +4,8 @@ import { useParams, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { Heart } from "lucide-react";
 
-interface Gala { titre: string; couleurPrimaire: string; }
+import Link from "next/link";
+interface Gala { design?:{thanks?:string}; titre: string; couleurPrimaire: string; }
 
 function MerciContent() {
   const { id } = useParams<{ id: string }>();
@@ -39,6 +40,7 @@ function MerciContent() {
             </>
           )}
         </p>
+        <p className="mt-4">{gala?.design?.thanks}</p><Link className="block mt-4 font-bold text-teal-800" href="/espace-donateur">Mes reçus fiscaux</Link>
         {gala && (
           <a href={`/campagnes/${id}/don`}
             className="mt-6 inline-block px-6 py-3 rounded-xl text-sm font-semibold text-white"

@@ -10,14 +10,20 @@ export async function GET(req: Request) {
   if (t instanceof NextResponse) return t;
 
   const { searchParams } = new URL(req.url);
-  const annee = searchParams.get("annee") || new Date().getFullYear().toString();
+  const annee =
+    searchParams.get("annee") || new Date().getFullYear().toString();
 
+  if (!/^\d{4}$/.test(annee))
+    return NextResponse.json({ error: "Année incorrecte" }, { status: 400 });
+  const mode = searchParams.get("mode");
   const cerfas = await prisma.cerfa.findMany({
     where: {
       tenantId: t.tenantId,
+      status: "actif",
+      ...(mode ? { modePaiement: mode } : {}),
       dateDon: {
         gte: new Date(`${annee}-01-01`),
-        lte: new Date(`${annee}-12-31`),
+        lt: new Date(Date.UTC(Number(annee) + 1, 0, 1)),
       },
     },
     include: { donateur: true },
@@ -25,16 +31,17 @@ export async function GET(req: Request) {
   });
 
   const rows = cerfas.map((c) => ({
-    "N° CERFA":          c.numeroCerfa,
-    "Donateur":          c.donateur.type === "entreprise"
-      ? c.donateur.raisonSociale || c.donateur.nom
-      : `${c.donateur.prenom || ""} ${c.donateur.nom}`.trim(),
-    "Type":              c.donateur.type,
-    "Date du don":       formatDate(c.dateDon),
-    "Montant":           c.montant,
-    "Mode de paiement":  c.modePaiement,
-    "Objet":             c.objetDon || "",
-    "Date d'émission":   formatDate(c.dateEmission),
+    "N° CERFA": c.numeroCerfa,
+    Donateur:
+      c.donateur.type === "entreprise"
+        ? c.donateur.raisonSociale || c.donateur.nom
+        : `${c.donateur.prenom || ""} ${c.donateur.nom}`.trim(),
+    Type: c.donateur.type,
+    "Date du don": formatDate(c.dateDon),
+    Montant: c.montant,
+    "Mode de paiement": c.modePaiement,
+    Objet: c.objetDon || "",
+    "Date d'émission": formatDate(c.dateEmission),
   }));
 
   const workbook = new ExcelJS.Workbook();
@@ -56,7 +63,8 @@ export async function GET(req: Request) {
 
   return new NextResponse(buffer, {
     headers: {
-      "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "Content-Type":
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       "Content-Disposition": `attachment; filename="CERFA-${annee}.xlsx"`,
     },
   });

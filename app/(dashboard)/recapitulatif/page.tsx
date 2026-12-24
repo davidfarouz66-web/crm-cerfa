@@ -31,7 +31,7 @@ export default function RecapitulatifPage() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`/api/cerfa?annee=${annee}&limit=0`, { signal: controller.signal })
+    fetch(`/api/cerfa?annee=${annee}&limit=0&actifs=1`, { signal: controller.signal })
       .then((r) => {
         if (!r.ok) throw new Error("Impossible de charger le récapitulatif");
         return r.json();
@@ -65,9 +65,9 @@ export default function RecapitulatifPage() {
       <div className="flex items-center justify-between mb-4">
         <div>
           <h1 className="text-xl md:text-2xl font-bold text-slate-800">Récapitulatif</h1>
-          <p className="text-slate-500 text-sm mt-0.5">Vue d&apos;ensemble {annee}</p>
+          <p className="text-slate-500 text-sm mt-0.5">Reçus actifs {annee}</p>
         </div>
-        <a href={`/api/export?annee=${annee}`}
+        <a href={`/api/export?annee=${annee}&mode=${encodeURIComponent(filterMode)}`}
           className="flex items-center gap-2 bg-emerald-600 text-white px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-emerald-700 transition-colors shadow-sm">
           <Download size={16} />
           <span className="hidden sm:inline">Export Excel</span>

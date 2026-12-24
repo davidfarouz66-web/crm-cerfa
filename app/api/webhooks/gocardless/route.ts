@@ -21,6 +21,7 @@ type GoCardlessEvent = {
 
 type StoredDonorPayload = {
   montant?: string | number;
+  ambassadorId?:string;
   nomAffiche?: string | null;
   anonyme?: boolean;
   message?: string | null;
@@ -52,6 +53,7 @@ async function completePaymentIntent(intentId: string, event: GoCardlessEvent) {
   const don = await recordPaidGalaDonation({
     galaId: intent.galaId,
     montant: intent.amount,
+    ambassadorId:payload.ambassadorId,
     nomAffiche: payload.nomAffiche || null,
     anonyme: !!payload.anonyme,
     message: payload.message || null,

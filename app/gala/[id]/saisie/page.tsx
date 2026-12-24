@@ -14,6 +14,7 @@ export default function SaisieDon() {
   const [anonyme, setAnonyme] = useState(false);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error,setError]=useState(false);
   const [success, setSuccess] = useState(false);
 
   useEffect(() => {
@@ -24,12 +25,14 @@ export default function SaisieDon() {
     e.preventDefault();
     if (!montant || parseFloat(montant) <= 0) return;
     setLoading(true);
-    await fetch(`/api/gala/${id}/dons`, {
+    setError(false);
+    const response=await fetch(`/api/gala/${id}/dons`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ montant, nomAffiche: nom, anonyme, message }),
-    });
+    }).catch(()=>null);
     setLoading(false);
+    if(!response?.ok){setError(true);return;}
     setSuccess(true);
     setMontant(""); setNom(""); setMessage(""); setAnonyme(false);
     setTimeout(() => setSuccess(false), 2000);
@@ -53,7 +56,7 @@ export default function SaisieDon() {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      {error&&<p role="alert" className="text-red-700">Don non confirmé. Vérifiez la collecte avant de réessayer.</p>}<form onSubmit={handleSubmit} className="space-y-4">
         <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 space-y-4">
           <p className="text-sm font-semibold text-slate-700">Montant du don</p>
           <div className="grid grid-cols-3 gap-2">

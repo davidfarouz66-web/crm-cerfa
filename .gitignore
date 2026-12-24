@@ -50,3 +50,10 @@ prisma/dev.db-journal
 # PDFs générés
 /public/storage/
 dev.db
+/tmp/showcase/
+
+/demo/
+/apercus/
+/output/
+/tmp/
+*.command

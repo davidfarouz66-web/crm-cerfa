@@ -26,7 +26,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   if (!Number.isFinite(montant) || montant <= 0 || montant > 1_000_000) {
     return NextResponse.json({ error: "Montant invalide" }, { status: 400 });
   }
-  if (!body.dateRappel || Number.isNaN(dateRappel.getTime())) {
+  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(String(body.email||"")) || String(body.email).length>254) return NextResponse.json({error:"Adresse e-mail invalide."},{status:400});
+  if (!body.dateRappel || Number.isNaN(dateRappel.getTime()) || dateRappel.toISOString().slice(0,10)<new Date().toISOString().slice(0,10)) {
     return NextResponse.json({ error: "Date de rappel invalide" }, { status: 400 });
   }
 

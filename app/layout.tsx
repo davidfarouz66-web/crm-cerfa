@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.trouma-pro.fr"),
   title: "Trouma Pro — Gestion des dons",
   description: "CRM de gestion des donateurs et génération de reçus fiscaux CERFA",
+  icons:{icon:"/trouma-pro.png",apple:"/trouma-pro.png"},
   manifest: "/manifest.json",
   openGraph: {
     title: "Trouma Pro — Gestion des dons",
@@ -15,9 +16,9 @@ export const metadata: Metadata = {
     siteName: "Trouma Pro",
     images: [
       {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
+        url: "/trouma-signature.png",
+        width: 2172,
+        height: 724,
         alt: "Trouma Pro — Gestion des dons & CERFA",
       },
     ],
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Trouma Pro — Gestion des dons",
     description: "Gérez vos donateurs et générez vos reçus fiscaux CERFA en quelques clics.",
-    images: ["/opengraph-image"],
+    images: ["/trouma-signature.png"],
   },
 };
 

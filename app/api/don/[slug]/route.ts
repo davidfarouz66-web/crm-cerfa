@@ -8,7 +8,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   const link = await prisma.lienPaiement.findUnique({
     where: { slug },
     select: {
-      id: true, titre: true, description: true, actif: true,
+      id: true, design:true, titre: true, description: true, actif: true,
       donPonctuelActif: true, donMensuelActif: true, tenantId: true,
     },
   });

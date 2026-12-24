@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Check, Copy, CreditCard, ExternalLink, Link2, Loader2, Plus, Repeat2, ToggleLeft, ToggleRight } from "lucide-react";
 import { CANONICAL_PUBLIC_ORIGIN } from "@/lib/public-url";
@@ -79,7 +80,7 @@ export default function PaymentLinksPage() {
       <div className="flex items-start justify-between gap-4"><div><div className="flex items-center gap-2"><h2 className="font-bold text-slate-900">{link.titre}</h2><span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${link.actif ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>{link.actif ? "Actif" : "Désactivé"}</span></div>{link.description && <p className="mt-1 line-clamp-2 text-sm text-slate-500">{link.description}</p>}</div><button onClick={() => toggle(link)} title={link.actif ? "Désactiver" : "Activer"} className="text-slate-500">{link.actif ? <ToggleRight size={30} className="text-emerald-600" /> : <ToggleLeft size={30} />}</button></div>
       <div className="mt-5 grid grid-cols-2 gap-3"><div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">Collecté</p><p className="mt-1 font-bold text-slate-900">{euro(link.totalCollecte)}</p></div><div className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-500">Paiements</p><p className="mt-1 font-bold text-slate-900">{link._count.dons}</p></div></div>
       <div className="mt-3 flex flex-wrap gap-2 text-xs">{link.donPonctuelActif && <span className="rounded-full bg-blue-50 px-2.5 py-1 font-semibold text-blue-700">Ponctuel</span>}{link.donMensuelActif && <span className="rounded-full bg-violet-50 px-2.5 py-1 font-semibold text-violet-700">Mensuel</span>}</div>
-      <div className="mt-5 flex gap-2"><button onClick={() => copy(link)} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 px-3 py-2.5 text-sm font-semibold text-white">{copied === link.id ? <Check size={16} /> : <Copy size={16} />}{copied === link.id ? "Copié" : "Copier le lien"}</button><a href={`${CANONICAL_PUBLIC_ORIGIN}/don/${link.slug}`} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-xl border border-slate-200 px-3 text-slate-600" title="Ouvrir"><ExternalLink size={17} /></a></div>
+      <Link href={"/studio/"+link.id+"?link=1"} className="block text-sm mt-4 font-bold text-teal-700">Personnaliser la page →</Link><div className="mt-5 flex gap-2"><button onClick={() => copy(link)} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 px-3 py-2.5 text-sm font-semibold text-white">{copied === link.id ? <Check size={16} /> : <Copy size={16} />}{copied === link.id ? "Copié" : "Copier le lien"}</button><a href={`${CANONICAL_PUBLIC_ORIGIN}/don/${link.slug}`} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-xl border border-slate-200 px-3 text-slate-600" title="Ouvrir"><ExternalLink size={17} /></a></div>
     </article>)}</div>}
   </div>;
 }

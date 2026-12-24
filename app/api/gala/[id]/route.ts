@@ -1,7 +1,7 @@
 export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { requireTenant } from "@/lib/tenant";
+import { requireTenant,rejectIfReadOnly } from "@/lib/tenant";
 import { getPublicDonationUrl } from "@/lib/public-url";
 
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -9,7 +9,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const gala = await prisma.gala.findUnique({
     where: { id },
     select: {
-      id: true,
+      id: true, alias:true,design:true,ambassadors:{select:{id:true,name:true,goal:true,gifts:{select:{montant:true}}}},
       titre: true,
       description: true,
       videoUrl: true,
@@ -75,6 +75,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   void _tenantId;
   return NextResponse.json({
     ...publicGala,
+    ambassadors:gala.ambassadors.map(({gifts,...a})=>({...a,total:gifts.reduce((n,g)=>n+g.montant,0)})),
     publicDonationUrl: getPublicDonationUrl(id),
     organizer: association ? {
       nom: association.nom || null,
@@ -94,6 +95,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
 export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const t = await requireTenant();
   if (t instanceof NextResponse) return t;
+  const blocked=rejectIfReadOnly(t);if(blocked)return blocked;
   const { id } = await params;
   const body = await req.json();
   const gala = await prisma.gala.update({
@@ -115,7 +117,7 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
       mensualiteEnabled: body.mensualiteEnabled !== undefined ? body.mensualiteEnabled : undefined,
       mensualiteOptions: body.mensualiteOptions || undefined,
       mensualiteDebutMode: body.mensualiteDebutMode || undefined,
-      mensualiteDebutDate: body.mensualiteDebutDate ? new Date(body.mensualiteDebutDate) : null,
+      mensualiteDebutDate: body.mensualiteDebutDate ? new Date(body.mensualiteDebutDate) : undefined,
     },
   });
   return NextResponse.json(gala);

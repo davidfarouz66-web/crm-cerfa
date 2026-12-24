@@ -26,6 +26,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     });
   }
 
+  if(body.ambassadorId && (typeof body.ambassadorId!=="string"||!await prisma.ambassador.findFirst({where:{id:body.ambassadorId,galaId:id}}))) return NextResponse.json({error:"Ambassadeur inconnu"},{status:400});
   const origin = getPublicBaseUrl();
   const donationUrl = getPublicDonationUrl(id);
   const nbFois = Math.max(1, Number(body.nbFois || 1));
@@ -148,13 +149,14 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       quantity: 1,
     }],
     success_url: `${donationUrl}/merci?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: donationUrl,
+    cancel_url: donationUrl+(body.ambassadorId?"?a="+encodeURIComponent(body.ambassadorId):""),
     metadata: {
       tenantId: gala.tenantId,
       galaId: id,
       montant: body.montant,
       montantMensuel: body.montantMensuel || "",
       nbFois: String(nbFois),
+      ambassadorId: body.ambassadorId || "",
       nomAffiche: body.nomAffiche || "",
       anonyme: body.anonyme ? "true" : "false",
       message: body.message || "",

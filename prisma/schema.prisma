@@ -87,6 +87,9 @@ model Donateur {
   pays          String   @default("France")
   email         String?
   telephone     String?
+  tags String[] @default([])
+  nextContact DateTime?
+  interactions Interaction[]
   notes         String?
   // RGPD
   consentementProspection Boolean  @default(false)
@@ -101,6 +104,7 @@ model Donateur {
 }
 
 model LienPaiement {
+  design Json?
   id                String     @id @default(cuid())
   tenantId          String
   titre             String     @default("Faire un don")
@@ -170,7 +174,8 @@ model CampagneEmail {
 
 model Cerfa {
   id             String   @id @default(cuid())
-  numeroCerfa    String   @unique
+  numeroCerfa    String
+  @@unique([tenantId,numeroCerfa])
   donateur       Donateur @relation(fields: [donateurId], references: [id])
   donateurId     String
   dateDon        DateTime
@@ -194,6 +199,10 @@ model Cerfa {
 }
 
 model Gala {
+  alias String? @unique
+  ambassadors Ambassador[]
+  guests Guest[]
+  design Json?
   id                    String    @id @default(cuid())
   tenantId              String
   titre                 String
@@ -222,6 +231,8 @@ model Gala {
 }
 
 model DonGala {
+  ambassadorId String?
+  ambassador Ambassador? @relation(fields:[ambassadorId],references:[id],onDelete:SetNull)
   id            String   @id @default(cuid())
   gala          Gala     @relation(fields: [galaId], references: [id])
   galaId        String
@@ -346,4 +357,58 @@ model StripeOAuthState {
   userId String
   stateHash String @unique
   expiresAt DateTime
+}
+
+model Ambassador {
+  id String @id @default(cuid())
+  galaId String
+  gala Gala @relation(fields:[galaId],references:[id],onDelete:Cascade)
+  name String
+  goal Float
+  gifts DonGala[]
+  @@index([galaId])
+}
+
+model Guest {
+  id String @id @default(cuid())
+  galaId String
+  gala Gala @relation(fields:[galaId],references:[id],onDelete:Cascade)
+  name String
+  email String
+  token String @unique
+  status String @default("invité")
+  seat String?
+  arrived Boolean @default(false)
+  @@unique([galaId,seat])
+  @@unique([galaId,email])
+}
+
+model DonorAccess {
+  email String @id
+  challenge String
+  until DateTime
+  attempts Int @default(0)
+  sent DateTime @default(now())
+  session String? @unique
+  expires DateTime?
+}
+
+model Interaction {
+ id String @id @default(cuid())
+ tenantId String
+ donateurId String
+ donateur Donateur @relation(fields:[donateurId],references:[id],onDelete:Cascade)
+ body String
+ createdAt DateTime @default(now())
+ @@index([tenantId,donateurId])
+}
+model PaymentAlert {
+ tenantId String
+ reference String
+ kind String
+ cents Int
+ receiptId String?
+ createdAt DateTime @default(now())
+ reviewedAt DateTime?
+ @@id([tenantId,reference,kind])
 }

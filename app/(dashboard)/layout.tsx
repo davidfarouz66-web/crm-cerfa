@@ -15,7 +15,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       <ViewAsBanner />
       <div className="flex flex-1">
         <Sidebar />
-        <main className="flex-1 md:ml-64 min-h-screen pb-28 md:pb-0">
+        <main className="min-w-0 flex-1 md:ml-64 min-h-screen pb-28 md:pb-0">
           {children}
         </main>
         <MobileNav />
