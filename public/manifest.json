@@ -4,14 +4,27 @@
   "description": "Gestion des dons et reçus fiscaux",
   "start_url": "/dashboard",
   "display": "standalone",
-  "background_color": "#f7f8f5",
+  "background_color": "#faf6f0",
   "theme_color": "#103e43",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/trouma-pro.png",
-      "sizes": "1254x1254",
-      "type": "image/png"
+      "src": "/icons/trouma-signature-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/trouma-signature-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/trouma-signature-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
