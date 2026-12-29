@@ -7,12 +7,13 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/migrate-if-database-url.mjs && prisma generate && next build",
+    "build": "prisma generate && next build --webpack && node scripts/migrate-if-database-url.mjs",
     "start": "next start -p ${PORT:-3000}",
     "lint": "eslint",
     "test": "playwright test",
     "test:ui": "playwright test --ui",
-    "test:report": "playwright show-report"
+    "test:report": "playwright show-report",
+    "check:production": "node scripts/check-production.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

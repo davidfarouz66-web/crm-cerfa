@@ -1,3 +1,5 @@
+BEGIN;
+SET LOCAL lock_timeout = '10s';
 -- AlterTable
 ALTER TABLE "LienPaiement" ADD COLUMN     "design" JSONB;
 
@@ -75,3 +77,4 @@ ALTER TABLE "Guest" ADD CONSTRAINT "Guest_galaId_fkey" FOREIGN KEY ("galaId") RE
 ALTER TABLE "DonorAccess" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "Guest" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "Ambassador" ENABLE ROW LEVEL SECURITY;
+COMMIT;
