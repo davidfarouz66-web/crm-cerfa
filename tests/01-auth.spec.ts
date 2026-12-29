@@ -49,7 +49,7 @@ test.describe("Authentification", () => {
       await signOut.click();
       await expect(page).toHaveURL(/login/);
     } else if (await page.locator("nav.mobile-nav").isVisible()) {
-      await page.locator("nav.mobile-nav button").last().click();
+      await page.getByRole("button", { name: "Ouvrir le menu" }).click();
       await page.locator(".fixed.bottom-14").getByText(/déconnexion/i).click();
       await expect(page).toHaveURL(/login/);
     } else {

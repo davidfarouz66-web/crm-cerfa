@@ -8,7 +8,8 @@ import {
   Users,
   FilePlus,
   FileText,
-  MoreHorizontal,
+  Menu,
+  Clock,
   X,
   BarChart3,
   Settings,
@@ -31,6 +32,7 @@ const navItems = [
   { href: "/cerfa", label: "CERFA", icon: FileText },
 ];
 const groups = [
+  { title: "Mon espace", items: navItems.map(item => item.href === "/cerfa/nouveau" ? { ...item, label: "Nouveau CERFA" } : item) },
   {
     title: "Collecte",
     items: [
@@ -42,6 +44,7 @@ const groups = [
   {
     title: "Gestion",
     items: [
+      { href: "/controle", label: "Relances et alertes", icon: Clock },
       { href: "/recapitulatif", label: "Bilan", icon: BarChart3 },
       { href: "/import", label: "Import CSV", icon: Upload },
       { href: "/parametres", label: "Paramètres", icon: Settings },
@@ -59,9 +62,10 @@ export default function MobileNav() {
   const close = () => panel.current?.close();
   const matches = (href: string) =>
     pathname === href || pathname.startsWith(href + "/");
-  const isMore =
-    groups.some((group) => group.items.some((item) => matches(item.href))) ||
-    matches("/studio");
+  const isActive = (href: string) =>
+    (matches(href) && !(href === "/cerfa" && matches("/cerfa/nouveau"))) ||
+    (href === "/campagnes" && matches("/studio"));
+  const inDrawer = !navItems.some(({ href }) => isActive(href));
 
   useEffect(() => {
     const dialog = panel.current;
@@ -79,10 +83,31 @@ export default function MobileNav() {
 
   return (
     <>
+      <header className="border-b border-stone-200 bg-[#faf6f0] pt-[env(safe-area-inset-top)] md:hidden">
+        <div className="grid h-14 grid-cols-[44px_1fr_44px] items-center px-3">
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-haspopup="dialog"
+            aria-controls="mobile-menu"
+            aria-label="Ouvrir le menu"
+            onClick={() => {
+              panel.current?.showModal();
+              setOpen(true);
+            }}
+            className={`grid size-11 place-items-center rounded-xl active:bg-brand-100 ${inDrawer ? "bg-brand-100 text-brand-800" : "text-brand-900"}`}
+          >
+            <Menu size={25} aria-hidden="true" />
+          </button>
+          <Link className="justify-self-center" href="/dashboard" aria-label="Accueil Trouma Pro">
+            <BrandMark width={148} />
+          </Link>
+        </div>
+      </header>
       <dialog
         ref={panel}
-        id="mobile-plus"
-        aria-label="Menu supplémentaire"
+        id="mobile-menu"
+        aria-label="Menu principal"
         className="mobile-drawer"
         onClose={() => setOpen(false)}
         onClick={(event) => {
@@ -90,37 +115,37 @@ export default function MobileNav() {
         }}
       >
         <div className="mobile-content">
-          <div className="flex items-center gap-2 border-b border-slate-100 px-5 py-5">
-            <BrandMark width={186} />
+          <div className="sticky top-0 z-10 flex items-center gap-2 border-b border-slate-100 px-4 py-3 bg-[#faf6f0]">
+            <BrandMark width={148} />
             <button
               type="button"
               aria-label="Fermer le menu"
               onClick={close}
-              className="ml-auto grid size-11 place-items-center rounded-full bg-slate-100 text-slate-700"
+              className="ml-auto grid size-11 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-700"
             >
               <X size={21} />
             </button>
           </div>
-          <nav aria-label="Autres rubriques" className="px-4 pb-6">
+          <nav aria-label="Autres rubriques" className="px-4 pb-3">
             {groups.map((group) => (
               <section key={group.title}>
-                <h2 className="mb-2 mt-7 px-3 text-xs font-bold tracking-widest text-slate-500 uppercase">
+                <h2 className="mb-1 mt-3 px-3 text-xs font-bold tracking-widest text-slate-500 uppercase">
                   {group.title}
                 </h2>
                 {group.items.map(({ href, label, icon: Icon }) => {
                   if (href === "/admin" && role !== "superadmin") return null;
-                  const active = matches(href);
+                  const active = isActive(href);
                   return (
                     <Link
                       key={href}
                       href={href}
                       onClick={close}
                       aria-current={active ? "page" : undefined}
-                      className={`flex min-h-14 items-center gap-3 rounded-xl px-3 text-[15px] font-medium active:bg-blue-50 ${active ? "bg-blue-50 text-blue-700" : "text-slate-800"}`}
+                      className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-[15px] font-medium active:bg-brand-50 ${active ? "bg-brand-50 text-brand-700" : "text-slate-800"}`}
                     >
                       <Icon
                         size={20}
-                        className={active ? "text-blue-700" : "text-slate-500"}
+                        className={active ? "text-brand-700" : "text-slate-500"}
                       />
                       {label}
                       <ChevronRight
@@ -153,35 +178,19 @@ export default function MobileNav() {
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         {navItems.map(({ href, label, icon: Icon }) => {
-          const active =
-            matches(href) && !(href === "/cerfa" && matches("/cerfa/nouveau"));
+          const active = isActive(href);
           return (
             <Link
               key={href}
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`flex min-w-0 flex-1 flex-col items-center py-3 text-xs font-medium ${active ? "text-blue-600" : "text-slate-500"}`}
+              className={`flex min-w-0 flex-1 flex-col items-center py-3 text-xs font-medium ${active ? "text-brand-600" : "text-slate-500"}`}
             >
               <Icon size={20} className="mb-0.5" />
               {label}
             </Link>
           );
         })}
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-haspopup="dialog"
-          aria-controls="mobile-plus"
-          aria-label="Ouvrir le menu Plus"
-          onClick={() => {
-            panel.current?.showModal();
-            setOpen(true);
-          }}
-          className={`flex flex-1 flex-col items-center py-3 text-xs font-medium ${open || isMore ? "text-blue-600" : "text-slate-500"}`}
-        >
-          <MoreHorizontal size={20} className="mb-0.5" />
-          Plus
-        </button>
       </nav>
     </>
   );

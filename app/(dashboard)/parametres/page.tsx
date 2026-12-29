@@ -57,7 +57,7 @@ const TYPES_ORGANISME = [
 function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {
   return (
     <button type="button" onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${checked ? "bg-blue-600" : "bg-slate-200"}`}>
+      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${checked ? "bg-brand-600" : "bg-slate-200"}`}>
       <span className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${checked ? "translate-x-6" : "translate-x-1"}`} />
     </button>
   );
@@ -68,7 +68,7 @@ function SecretInput({ value, onChange, placeholder }: { value: string; onChange
   return (
     <div className="relative">
       <input type={show ? "text" : "password"} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder}
-        className="w-full px-4 py-3 pr-10 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-mono" />
+        className="w-full px-4 py-3 pr-10 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm font-mono" />
       <button type="button" onClick={() => setShow(v => !v)}
         className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
         {show ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -257,7 +257,7 @@ export default function ParametresPage() {
 
   if (loading) return (
     <div className="flex items-center justify-center h-64">
-      <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+      <div className="w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full animate-spin" />
     </div>
   );
 
@@ -270,12 +270,12 @@ export default function ParametresPage() {
         {TABS.map(t => {
           const Icon = t.icon;
           return (
-            <button key={t.id} onClick={() => setTab(t.id)}
-              className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-medium transition-all ${
-                tab === t.id ? "bg-white text-slate-800 shadow-sm" : "text-slate-500 hover:text-slate-700"
+            <button key={t.id} aria-pressed={tab === t.id} onClick={() => setTab(t.id)}
+              className={`flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all ${
+                tab === t.id ? "bg-brand-600 text-white shadow-sm" : "text-slate-500 hover:text-slate-700"
               }`}>
               <Icon size={15} />
-              <span className="hidden sm:inline">{t.label}</span>
+              <span>{t.label}</span>
             </button>
           );
         })}
@@ -296,8 +296,8 @@ export default function ParametresPage() {
               <p className="text-sm font-semibold text-slate-700 mb-1 flex items-center gap-2"><ImageIcon size={15} /> Logo</p>
               <p className="text-xs text-slate-400 mb-3">Optionnel</p>
               <div onClick={() => logoRef.current?.click()}
-                className="border-2 border-dashed border-slate-200 rounded-xl h-28 flex items-center justify-center cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition-all overflow-hidden">
-                {uploadingLogo ? <Loader2 size={24} className="animate-spin text-blue-500" /> :
+                className="border-2 border-dashed border-slate-200 rounded-xl h-28 flex items-center justify-center cursor-pointer hover:border-brand-400 hover:bg-brand-50 transition-all overflow-hidden">
+                {uploadingLogo ? <Loader2 size={24} className="animate-spin text-brand-500" /> :
                   assoc.logoUrl ? <Image src={assoc.logoUrl.split("?")[0]} alt="Logo" width={100} height={80} className="object-contain max-h-24" unoptimized /> :
                   <div className="text-center"><Upload size={20} className="text-slate-400 mx-auto mb-1" /><p className="text-xs text-slate-400">Importer</p></div>}
               </div>
@@ -309,8 +309,8 @@ export default function ParametresPage() {
               <p className="text-sm font-semibold text-slate-700 mb-1 flex items-center gap-2"><ImageIcon size={15} /> Signature</p>
               <p className="text-xs text-red-500 mb-3 font-medium">Obligatoire</p>
               <div onClick={() => sigRef.current?.click()}
-                className="border-2 border-dashed border-slate-200 rounded-xl h-28 flex items-center justify-center cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition-all overflow-hidden">
-                {uploadingSig ? <Loader2 size={24} className="animate-spin text-blue-500" /> :
+                className="border-2 border-dashed border-slate-200 rounded-xl h-28 flex items-center justify-center cursor-pointer hover:border-brand-400 hover:bg-brand-50 transition-all overflow-hidden">
+                {uploadingSig ? <Loader2 size={24} className="animate-spin text-brand-500" /> :
                   assoc.signatureUrl ? <Image src={assoc.signatureUrl.split("?")[0]} alt="Signature" width={100} height={80} className="object-contain max-h-24" unoptimized /> :
                   <div className="text-center"><Upload size={20} className="text-slate-400 mx-auto mb-1" /><p className="text-xs text-slate-400">Importer</p></div>}
               </div>
@@ -326,65 +326,65 @@ export default function ParametresPage() {
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">Nom de l&apos;association *</label>
                 <input name="nom" defaultValue={assoc.nom || ""} placeholder="Nom de l'association"
-                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">N° RNA</label>
                   <input name="rna" defaultValue={assoc.rna || ""}
-                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">SIRET</label>
                   <input name="siret" defaultValue={assoc.siret || ""} placeholder="000 000 000 00000" inputMode="numeric"
-                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
                 </div>
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">Adresse</label>
                 <input name="adresse" defaultValue={assoc.adresse || ""} placeholder="40, rue Perronet"
-                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">Code postal</label>
                   <input name="codePostal" defaultValue={assoc.codePostal || ""} placeholder="92200" inputMode="numeric"
-                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">Ville</label>
                   <input name="ville" defaultValue={assoc.ville || ""} placeholder="Paris"
-                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
                 </div>
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">Pays</label>
                 <input name="pays" defaultValue={assoc.pays ?? "France"} placeholder="France"
-                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">Objet social</label>
                 <textarea name="objetSocial" defaultValue={assoc.objetSocial || ""} rows={3}
                   placeholder="Assurer la pérennité et le fonctionnement du culte..."
-                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm resize-none" />
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm resize-none" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">Présentation publique de l&apos;association</label>
                 <textarea name="presentationPublique" defaultValue={assoc.presentationPublique || ""} rows={3}
                   placeholder="Courte présentation vérifiée, affichée sur les pages de collecte."
-                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm resize-none" />
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm resize-none" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">Remise des fonds aux bénéficiaires</label>
                 <textarea name="remiseFondsDescription" defaultValue={assoc.remiseFondsDescription || ""} rows={3}
                   placeholder="Expliquez uniquement le circuit réel et vérifié de remise des fonds."
-                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm resize-none" />
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm resize-none" />
                 <p className="mt-1 text-xs text-slate-400">Ce texte est public. Laissez vide si l&apos;information n&apos;est pas encore validée.</p>
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">Qualité de l&apos;organisme</label>
                 <select name="qualiteOrganisme" defaultValue={assoc.qualiteOrganisme || QUALITES[0]}
-                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white">
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm bg-white">
                   {QUALITES.map(q => <option key={q} value={q}>{q}</option>)}
                 </select>
               </div>
@@ -392,18 +392,18 @@ export default function ParametresPage() {
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">Téléphone</label>
                   <input name="telephone" defaultValue={assoc.telephone || ""} placeholder="01 00 00 00 00" type="tel" inputMode="tel"
-                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">Email</label>
                   <input name="email" defaultValue={assoc.email || ""} placeholder="contact@association.fr"
-                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
                 </div>
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">Représentant légal</label>
                 <input name="representant" defaultValue={assoc.representant || ""} placeholder="Jean Dupont, Président"
-                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
               </div>
             </div>
 
@@ -428,7 +428,7 @@ export default function ParametresPage() {
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">Type d&apos;organisme</label>
                   <select name="typeOrganisme" defaultValue={assoc.typeOrganisme || ""}
-                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white">
+                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm bg-white">
                     <option value="">Sélectionner...</option>
                     {TYPES_ORGANISME.map(t => <option key={t} value={t}>{t}</option>)}
                   </select>
@@ -438,12 +438,12 @@ export default function ParametresPage() {
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">Responsable légal — Nom</label>
                   <input name="responsableLegalNom" defaultValue={assoc.responsableLegalNom || ""} placeholder="Jean Dupont"
-                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">Fonction</label>
                   <input name="responsableLegalFonction" defaultValue={assoc.responsableLegalFonction || ""} placeholder="Président"
-                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
                 </div>
               </div>
               {assoc.dateVerificationEligibilite && (
@@ -461,12 +461,12 @@ export default function ParametresPage() {
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">Durée de conservation (années)</label>
                   <input type="number" name="dureConservationAnnees" min="1" max="30" defaultValue={assoc.dureConservationAnnees ?? 10} inputMode="numeric"
-                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">Contact responsable traitement</label>
                   <input name="contactRgpd" defaultValue={assoc.contactRgpd || ""} placeholder="rgpd@association.fr"
-                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
                 </div>
               </div>
             </div>
@@ -480,7 +480,7 @@ export default function ParametresPage() {
               <p className="text-xs text-slate-400 mb-2">Laissez à 0 pour numérotation automatique.</p>
               <div className="flex flex-wrap items-center gap-3">
                 <input type="number" name="cerfaSequence" min="0" step="1" defaultValue={assoc.cerfaSequence ?? 0} inputMode="numeric"
-                  className="w-40 px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                  className="w-40 px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
                 <span className="text-sm text-slate-400">
                   → prochain : <strong className="text-slate-700">A{new Date().getFullYear()}/{String((assoc.cerfaSequence || 1)).padStart(5, "0")}</strong>
                 </span>
@@ -491,7 +491,7 @@ export default function ParametresPage() {
             {saved && <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 rounded-xl text-sm">✓ Paramètres enregistrés</div>}
 
             <button type="submit" disabled={saving}
-              className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition-colors disabled:opacity-60 flex items-center justify-center gap-2 text-sm mb-4">
+              className="w-full bg-brand-600 text-white py-3 rounded-xl font-semibold hover:bg-brand-700 transition-colors disabled:opacity-60 flex items-center justify-center gap-2 text-sm mb-4">
               {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
               {saving ? "Enregistrement..." : "Enregistrer"}
             </button>
@@ -507,12 +507,12 @@ export default function ParametresPage() {
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Nom complet</label>
               <input type="text" value={nom} onChange={e => setNom(e.target.value)} placeholder="Votre nom"
-                className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Adresse email</label>
               <input type="email" value={emailCompte} onChange={e => setEmailCompte(e.target.value)} placeholder="votre@email.com"
-                className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
             </div>
           </div>
 
@@ -522,17 +522,17 @@ export default function ParametresPage() {
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Mot de passe actuel</label>
               <input type="password" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} placeholder="••••••••"
-                className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Nouveau mot de passe</label>
               <input type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)} placeholder="••••••••"
-                className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Confirmer</label>
               <input type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder="••••••••"
-                className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+                className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
             </div>
           </div>
 
@@ -540,7 +540,7 @@ export default function ParametresPage() {
           {savedCompte && <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 rounded-xl text-sm">✓ {savedCompte}</div>}
 
           <button type="submit" disabled={savingCompte}
-            className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition-colors disabled:opacity-60 flex items-center justify-center gap-2 text-sm mb-4">
+            className="w-full bg-brand-600 text-white py-3 rounded-xl font-semibold hover:bg-brand-700 transition-colors disabled:opacity-60 flex items-center justify-center gap-2 text-sm mb-4">
             {savingCompte ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
             {savingCompte ? "Enregistrement..." : "Enregistrer"}
           </button>
@@ -573,7 +573,7 @@ export default function ParametresPage() {
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">Clé publique</label>
                   <input type="text" value={stripePublicKey} onChange={e => setStripePublicKey(e.target.value)} placeholder="pk_live_..."
-                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-mono" />
+                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm font-mono" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1">Clé secrète</label>
@@ -627,7 +627,7 @@ export default function ParametresPage() {
                   <div className="flex flex-col sm:flex-row gap-2">
                     <a href="/api/gocardless/connect"
                       className={`flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm text-white transition-colors ${
-                        gcStatus?.configured && !gcStatus?.migrationRequired ? "bg-blue-600 hover:bg-blue-700" : "bg-slate-300 pointer-events-none"
+                        gcStatus?.configured && !gcStatus?.migrationRequired ? "bg-brand-600 hover:bg-brand-700" : "bg-slate-300 pointer-events-none"
                       }`}>
                       <CreditCard size={16} />
                       {gcStatus?.connected ? "Reconnecter GoCardless" : "Connecter GoCardless"}
@@ -641,7 +641,7 @@ export default function ParametresPage() {
                   </div>
                 )}
 
-                <div className="bg-blue-50 border border-blue-100 rounded-xl px-3 py-2 text-xs text-blue-700">
+                <div className="bg-brand-50 border border-brand-100 rounded-xl px-3 py-2 text-xs text-brand-700">
                   {gcStatus?.directTokenConfigured
                     ? "Les paiements créés depuis les pages de don sont encaissés par le compte GoCardless configuré dans Vercel."
                     : "Chaque association connecte son propre compte GoCardless. Les paiements créés depuis sa page de don sont encaissés par ce compte."}
@@ -654,7 +654,7 @@ export default function ParametresPage() {
           {savedPaiements && <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 rounded-xl text-sm">✓ {savedPaiements}</div>}
 
           <button type="submit" disabled={savingPaiements}
-            className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition-colors disabled:opacity-60 flex items-center justify-center gap-2 text-sm mb-4">
+            className="w-full bg-brand-600 text-white py-3 rounded-xl font-semibold hover:bg-brand-700 transition-colors disabled:opacity-60 flex items-center justify-center gap-2 text-sm mb-4">
             {savingPaiements ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
             {savingPaiements ? "Enregistrement..." : "Enregistrer"}
           </button>

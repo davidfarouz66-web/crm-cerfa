@@ -12,7 +12,7 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean
     <button
       type="button"
       onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${checked ? "bg-blue-600" : "bg-slate-200"}`}
+      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${checked ? "bg-brand-600" : "bg-slate-200"}`}
     >
       <span className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${checked ? "translate-x-6" : "translate-x-1"}`} />
     </button>
@@ -28,7 +28,7 @@ function SecretInput({ value, onChange, placeholder }: { value: string; onChange
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full px-4 py-3 pr-10 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-mono"
+        className="w-full px-4 py-3 pr-10 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm font-mono"
       />
       <button type="button" onClick={() => setShow(v => !v)}
         className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
@@ -75,7 +75,7 @@ export default function ReglagesPage() {
 
   if (status === "loading") return (
     <div className="flex justify-center py-24">
-      <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+      <div className="w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full animate-spin" />
     </div>
   );
 
@@ -141,8 +141,8 @@ export default function ReglagesPage() {
   return (
     <div className="p-4 md:p-8 max-w-xl mx-auto space-y-8">
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
-          <UserCog size={20} className="text-blue-600" />
+        <div className="w-10 h-10 bg-brand-100 rounded-xl flex items-center justify-center">
+          <UserCog size={20} className="text-brand-600" />
         </div>
         <div>
           <h1 className="text-xl font-bold text-slate-800">Réglages</h1>
@@ -157,12 +157,12 @@ export default function ReglagesPage() {
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">Nom complet</label>
             <input type="text" value={nom} onChange={e => setNom(e.target.value)} placeholder="Votre nom"
-              className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+              className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
           </div>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">Adresse email</label>
             <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="votre@email.com"
-              className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+              className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
           </div>
         </div>
 
@@ -172,17 +172,17 @@ export default function ReglagesPage() {
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">Mot de passe actuel</label>
             <input type="password" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} placeholder="••••••••"
-              className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+              className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
           </div>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">Nouveau mot de passe</label>
             <input type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)} placeholder="••••••••"
-              className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+              className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
           </div>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">Confirmer le mot de passe</label>
             <input type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder="••••••••"
-              className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+              className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
           </div>
         </div>
 
@@ -198,7 +198,7 @@ export default function ReglagesPage() {
         )}
 
         <button type="submit" disabled={loadingCompte}
-          className="w-full bg-blue-600 text-white px-4 py-3 rounded-xl font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
+          className="w-full bg-brand-600 text-white px-4 py-3 rounded-xl font-semibold hover:bg-brand-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
           {loadingCompte && <Loader2 size={16} className="animate-spin" />}
           {loadingCompte ? "Enregistrement..." : "Enregistrer le profil"}
         </button>
@@ -220,8 +220,8 @@ export default function ReglagesPage() {
         <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center">
-                <CreditCard size={16} className="text-indigo-600" />
+              <div className="w-8 h-8 bg-brand-100 rounded-lg flex items-center justify-center">
+                <CreditCard size={16} className="text-brand-600" />
               </div>
               <div>
                 <p className="text-sm font-semibold text-slate-800">Stripe</p>
@@ -238,7 +238,7 @@ export default function ReglagesPage() {
                 <label className="block text-sm font-medium text-slate-700 mb-1">Clé publique</label>
                 <input type="text" value={stripePublicKey} onChange={e => setStripePublicKey(e.target.value)}
                   placeholder="pk_live_..."
-                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-mono" />
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm font-mono" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Clé secrète</label>

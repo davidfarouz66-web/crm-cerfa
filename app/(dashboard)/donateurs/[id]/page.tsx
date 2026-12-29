@@ -76,7 +76,7 @@ export default async function DonateurPage({
         </Link>
         <Link
           href={`/cerfa/nouveau?donateurId=${donateur.id}`}
-          className="flex items-center gap-1.5 px-3 py-2 bg-blue-600 text-white rounded-xl text-sm font-medium hover:bg-blue-700 transition-colors shrink-0"
+          className="flex items-center gap-1.5 px-3 py-2 bg-brand-600 text-white rounded-xl text-sm font-medium hover:bg-brand-700 transition-colors shrink-0"
         >
           <FilePlus size={14} /> <span className="hidden sm:inline">CERFA</span>
           <span className="sm:hidden">+CERFA</span>
@@ -88,7 +88,7 @@ export default async function DonateurPage({
         <div className="flex items-start gap-4">
           <div
             className={`w-14 h-14 rounded-2xl flex items-center justify-center text-white text-xl font-bold ${
-              donateur.type === "entreprise" ? "bg-violet-500" : "bg-blue-500"
+              donateur.type === "entreprise" ? "bg-brand-500" : "bg-brand-500"
             }`}
           >
             {nom.charAt(0).toUpperCase()}
@@ -155,7 +155,7 @@ export default async function DonateurPage({
           <p className="text-sm text-slate-500 mt-1">CERFA actifs</p>
         </div>
         <div className="bg-white rounded-2xl p-4 md:p-5 shadow-sm border border-slate-100 text-center">
-          <p className="text-xl md:text-2xl font-bold text-blue-600 truncate">
+          <p className="text-xl md:text-2xl font-bold text-brand-600 truncate">
             {formatMontant(totalDons)}
           </p>
           <p className="text-sm text-slate-500 mt-1">Total des reçus actifs</p>
@@ -206,7 +206,7 @@ export default async function DonateurPage({
                     href={c.pdfPath}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-1.5 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors"
+                    className="p-1.5 rounded-lg bg-brand-50 text-brand-600 hover:bg-brand-100 transition-colors"
                   >
                     <Download size={14} />
                   </a>
@@ -220,7 +220,7 @@ export default async function DonateurPage({
               <br />
               <Link
                 href={`/cerfa/nouveau?donateurId=${donateur.id}`}
-                className="text-blue-600 mt-1 inline-block hover:underline"
+                className="text-brand-600 mt-1 inline-block hover:underline"
               >
                 Créer un CERFA →
               </Link>

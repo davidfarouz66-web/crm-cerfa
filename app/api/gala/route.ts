@@ -29,7 +29,7 @@ export async function POST(req: Request) {
       lieu: body.lieu || null,
       typeProjet: body.typeProjet || "general",
       langue: body.langue || "fr",
-      couleurPrimaire: body.couleurPrimaire || "#1e3a8a",
+      couleurPrimaire: body.couleurPrimaire || "#103e43",
       couleurSecondaire: body.couleurSecondaire || "#ffffff",
       promesseEnabled: body.promesseEnabled || false,
     },

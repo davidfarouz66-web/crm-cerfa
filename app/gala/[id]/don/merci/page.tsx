@@ -21,7 +21,7 @@ function MerciContent() {
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 max-w-sm w-full text-center">
         <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5"
-          style={{ backgroundColor: gala?.couleurPrimaire || "#1e3a8a" }}>
+          style={{ backgroundColor: gala?.couleurPrimaire || "#103e43" }}>
           <Heart size={36} className="text-white" />
         </div>
         <h1 className="text-2xl font-black text-slate-800 mb-2">Merci pour votre don !</h1>

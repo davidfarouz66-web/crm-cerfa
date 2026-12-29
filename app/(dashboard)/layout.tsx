@@ -11,14 +11,16 @@ export default async function DashboardLayout({ children }: { children: React.Re
   if (!session) redirect("/login");
 
   return (
-    <div className="flex h-full flex-col">
-      <ViewAsBanner />
+    <div className="crm-shell flex min-h-screen flex-col">
+      <div className="sticky top-0 z-40">
+        <ViewAsBanner />
+        <MobileNav />
+      </div>
       <div className="flex flex-1">
         <Sidebar />
-        <main className="min-w-0 flex-1 md:ml-64 min-h-screen pb-28 md:pb-0">
+        <main className="min-w-0 flex-1 md:ml-64 pb-28 md:pb-0">
           {children}
         </main>
-        <MobileNav />
       </div>
       <KeepAlive />
     </div>

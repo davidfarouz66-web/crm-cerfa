@@ -91,7 +91,7 @@ function NouveauCerfaForm() {
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           {success.pdfPath && (
             <a href={success.pdfPath} target="_blank" rel="noopener noreferrer"
-              className="bg-blue-600 text-white px-6 py-3 rounded-xl font-medium hover:bg-blue-700 transition-colors">
+              className="bg-brand-600 text-white px-6 py-3 rounded-xl font-medium hover:bg-brand-700 transition-colors">
               Télécharger le PDF
             </a>
           )}
@@ -127,13 +127,13 @@ function NouveauCerfaForm() {
         <label className="block text-sm font-medium text-slate-700 mb-2">Donateur *</label>
         <select name="donateurId" required value={selectedDonateurId}
           onChange={e => setSelectedDonateurId(e.target.value)}
-          className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white text-slate-800">
+          className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm bg-white text-slate-800">
           <option value="">Sélectionner un donateur...</option>
           {donateurs.map((d) => (
             <option key={d.id} value={d.id}>{getNom(d)}</option>
           ))}
         </select>
-        <Link href="/donateurs/nouveau" className="text-xs text-blue-600 mt-1 inline-block hover:underline">
+        <Link href="/donateurs/nouveau" className="text-xs text-brand-600 mt-1 inline-block hover:underline">
           + Ajouter un nouveau donateur
         </Link>
       </div>
@@ -144,14 +144,14 @@ function NouveauCerfaForm() {
           <label className="block text-sm font-medium text-slate-700 mb-2">Date du paiement *</label>
           <input type="date" name="dateDon" required
             defaultValue={new Date().toISOString().split("T")[0]}
-            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
           <p className="text-xs text-slate-400 mt-1">Date du virement / chèque / espèces</p>
         </div>
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-2">Date d&apos;émission du reçu *</label>
           <input type="date" name="dateEmission" required
             defaultValue={new Date().toISOString().split("T")[0]}
-            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
           <p className="text-xs text-slate-400 mt-1">Doit rester chronologique</p>
         </div>
       </div>
@@ -161,7 +161,7 @@ function NouveauCerfaForm() {
         <label className="block text-sm font-medium text-slate-700 mb-2">Montant (€) *</label>
         <input type="number" name="montant" required min="0.01" step="0.01" placeholder="100.00"
           inputMode="decimal"
-          className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+          className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
       </div>
 
       {/* Nature et forme du don */}
@@ -169,7 +169,7 @@ function NouveauCerfaForm() {
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-2">Nature du don *</label>
           <select name="natureDon" required defaultValue="numeraire"
-            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white">
+            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm bg-white">
             <option value="numeraire">Numéraire</option>
             <option value="nature">En nature</option>
             <option value="abandon_frais">Abandon de frais</option>
@@ -179,7 +179,7 @@ function NouveauCerfaForm() {
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-2">Forme du versement *</label>
           <select name="formeDon" required defaultValue="declaration_manuel"
-            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white">
+            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm bg-white">
             <option value="declaration_manuel">Déclaration de don manuel</option>
             <option value="acte_authentique">Acte authentique</option>
             <option value="ssp">Acte sous seing privé</option>
@@ -199,7 +199,7 @@ function NouveauCerfaForm() {
           ].map((a) => (
             <label key={a.value} className="relative">
               <input type="radio" name="articleFiscal" value={a.value} required className="peer sr-only" checked={defaultArticle === a.value} onChange={() => {}} />
-              <span className="flex flex-col items-center justify-center p-3 border-2 border-slate-200 rounded-xl cursor-pointer text-sm peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-700 hover:border-slate-300 transition-all">
+              <span className="flex flex-col items-center justify-center p-3 border-2 border-slate-200 rounded-xl cursor-pointer text-sm peer-checked:border-brand-500 peer-checked:bg-brand-50 peer-checked:text-brand-700 hover:border-slate-300 transition-all">
                 <span className="font-medium">{a.label}</span>
                 <span className="text-xs opacity-70">{a.sub}</span>
               </span>
@@ -220,7 +220,7 @@ function NouveauCerfaForm() {
           ].map((m) => (
             <label key={m.value} className="relative">
               <input type="radio" name="modePaiement" value={m.value} required className="peer sr-only" defaultChecked={m.value === "virement"} />
-              <span className="flex items-center justify-center p-3 border-2 border-slate-200 rounded-xl cursor-pointer text-sm text-slate-600 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-700 hover:border-slate-300 transition-all">
+              <span className="flex items-center justify-center p-3 border-2 border-slate-200 rounded-xl cursor-pointer text-sm text-slate-600 peer-checked:border-brand-500 peer-checked:bg-brand-50 peer-checked:text-brand-700 hover:border-slate-300 transition-all">
                 {m.label}
               </span>
             </label>
@@ -260,7 +260,7 @@ function NouveauCerfaForm() {
       <div className={`rounded-xl border-2 px-4 py-3 transition-colors ${confirmed ? "border-emerald-400 bg-emerald-50" : "border-amber-300 bg-amber-50"}`}>
         <label className="flex items-start gap-3 cursor-pointer">
           <input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)}
-            className="w-5 h-5 rounded text-blue-600 focus:ring-blue-500 mt-0.5 shrink-0" />
+            className="w-5 h-5 rounded text-brand-600 focus:ring-brand-500 mt-0.5 shrink-0" />
           <span className="text-sm text-slate-700 font-medium">
             Je certifie que l&apos;organisme est habilité à délivrer un reçu fiscal pour ce don, conformément aux articles 200, 238 bis ou 978 du CGI.
           </span>
@@ -277,7 +277,7 @@ function NouveauCerfaForm() {
           Annuler
         </button>
         <button type="submit" disabled={loading || !confirmed || eligibiliteOk === false || (!!chronoWarning && !derogationConfirmed)}
-          className="flex-1 bg-blue-600 text-white px-4 py-3 rounded-xl font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2 text-sm">
+          className="flex-1 bg-brand-600 text-white px-4 py-3 rounded-xl font-semibold hover:bg-brand-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2 text-sm">
           {loading && <Loader2 size={16} className="animate-spin" />}
           {loading ? "Génération..." : "Générer le CERFA"}
         </button>
@@ -298,7 +298,7 @@ export default function NouveauCerfaPage() {
           <p className="text-slate-500 text-sm mt-0.5">Générez un reçu fiscal en PDF</p>
         </div>
       </div>
-      <Suspense fallback={<div className="flex justify-center py-12"><div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" /></div>}>
+      <Suspense fallback={<div className="flex justify-center py-12"><div className="w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full animate-spin" /></div>}>
         <NouveauCerfaForm />
       </Suspense>
     </div>

@@ -40,7 +40,7 @@ export default function SaisieDon() {
 
   const MONTANTS = [50, 100, 200, 500, 1000, 5000];
 
-  if (!gala) return <div className="flex justify-center py-24"><div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" /></div>;
+  if (!gala) return <div className="flex justify-center py-24"><div className="w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full animate-spin" /></div>;
 
   return (
     <div className="min-h-screen bg-slate-50 p-4 max-w-md mx-auto">
@@ -51,7 +51,7 @@ export default function SaisieDon() {
           {" "}/ {new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(gala.objectif)}
         </p>
         <div className="w-full h-3 bg-slate-100 rounded-full mt-2 overflow-hidden">
-          <div className="h-full rounded-full bg-blue-600 transition-all"
+          <div className="h-full rounded-full bg-brand-600 transition-all"
             style={{ width: `${Math.min(100, (gala.totalCollecte / gala.objectif) * 100)}%` }} />
         </div>
       </div>
@@ -62,31 +62,31 @@ export default function SaisieDon() {
           <div className="grid grid-cols-3 gap-2">
             {MONTANTS.map(m => (
               <button key={m} type="button" onClick={() => setMontant(String(m))}
-                className={`py-3 rounded-xl text-sm font-semibold transition-all ${montant === String(m) ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}>
+                className={`py-3 rounded-xl text-sm font-semibold transition-all ${montant === String(m) ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}>
                 {m}€
               </button>
             ))}
           </div>
           <input type="number" value={montant} onChange={e => setMontant(e.target.value)}
             placeholder="Autre montant (€)" min="1"
-            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
         </div>
 
         <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 space-y-4">
           <p className="text-sm font-semibold text-slate-700">Donateur</p>
           <label className="flex items-center gap-3 cursor-pointer">
             <input type="checkbox" checked={anonyme} onChange={e => setAnonyme(e.target.checked)}
-              className="w-5 h-5 rounded text-blue-600" />
+              className="w-5 h-5 rounded text-brand-600" />
             <span className="text-sm text-slate-700">Don anonyme</span>
           </label>
           {!anonyme && (
             <input type="text" value={nom} onChange={e => setNom(e.target.value)}
               placeholder="Nom à afficher sur l'écran"
-              className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+              className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
           )}
           <input type="text" value={message} onChange={e => setMessage(e.target.value)}
             placeholder="Message (optionnel)"
-            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
         </div>
 
         {success && (
@@ -96,7 +96,7 @@ export default function SaisieDon() {
         )}
 
         <button type="submit" disabled={loading || !montant}
-          className="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 disabled:opacity-50 flex items-center justify-center gap-2">
+          className="w-full bg-brand-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-brand-700 disabled:opacity-50 flex items-center justify-center gap-2">
           {loading && <Loader2 size={18} className="animate-spin" />}
           Valider le don
         </button>

@@ -77,11 +77,11 @@ export default function RecapitulatifPage() {
       {/* Filtres */}
       <div className="flex gap-2 mb-4">
         <select value={annee} onChange={(e) => handleYearChange(e.target.value)}
-          className="flex-1 px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          className="flex-1 px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
           {years.map((y) => <option key={y} value={y}>{y}</option>)}
         </select>
         <select value={filterMode} onChange={(e) => setFilterMode(e.target.value)}
-          className="flex-1 px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          className="flex-1 px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
           <option value="">Tous modes</option>
           <option value="virement">Virement</option>
           <option value="cheque">Chèque</option>
@@ -103,7 +103,7 @@ export default function RecapitulatifPage() {
           <p className="text-xs text-slate-500 mt-0.5">CERFA</p>
         </div>
         <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 text-center">
-          <p className="text-xl font-bold text-blue-600 truncate">{formatMontant(total)}</p>
+          <p className="text-xl font-bold text-brand-600 truncate">{formatMontant(total)}</p>
           <p className="text-xs text-slate-500 mt-0.5">Total</p>
         </div>
         <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 text-center">
@@ -117,7 +117,7 @@ export default function RecapitulatifPage() {
       {/* Liste */}
       {loading ? (
         <div className="flex justify-center py-12">
-          <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full animate-spin" />
         </div>
       ) : filtered.length === 0 ? (
         <div className="bg-white rounded-2xl p-12 text-center text-slate-400 shadow-sm border border-slate-100">
@@ -138,7 +138,7 @@ export default function RecapitulatifPage() {
                   <p className="text-sm font-bold text-slate-800">{formatMontant(c.montant)}</p>
                   {c.pdfPath && (
                     <a href={c.pdfPath} target="_blank" rel="noopener noreferrer"
-                      className="p-1.5 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors">
+                      className="p-1.5 rounded-lg bg-brand-50 text-brand-600 hover:bg-brand-100 transition-colors">
                       <Download size={14} />
                     </a>
                   )}
@@ -147,7 +147,7 @@ export default function RecapitulatifPage() {
             ))}
             <div className="flex justify-between px-3 py-3 bg-slate-50 rounded-b-2xl">
               <p className="text-sm font-bold text-slate-700">Total ({filtered.length})</p>
-              <p className="text-sm font-bold text-blue-600">{formatMontant(total)}</p>
+              <p className="text-sm font-bold text-brand-600">{formatMontant(total)}</p>
             </div>
           </div>
 
@@ -180,7 +180,7 @@ export default function RecapitulatifPage() {
                       <td className="px-4 py-3">
                         {c.pdfPath && (
                           <a href={c.pdfPath} target="_blank" rel="noopener noreferrer"
-                            className="p-1.5 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors inline-flex">
+                            className="p-1.5 rounded-lg bg-brand-50 text-brand-600 hover:bg-brand-100 transition-colors inline-flex">
                             <Download size={14} />
                           </a>
                         )}
@@ -191,7 +191,7 @@ export default function RecapitulatifPage() {
                 <tfoot>
                   <tr className="bg-slate-50 border-t-2 border-slate-200">
                     <td colSpan={4} className="px-4 py-3 text-sm font-bold text-slate-700">Total ({filtered.length} CERFA)</td>
-                    <td className="px-4 py-3 text-sm font-bold text-blue-600 text-right">{formatMontant(total)}</td>
+                    <td className="px-4 py-3 text-sm font-bold text-brand-600 text-right">{formatMontant(total)}</td>
                     <td></td>
                   </tr>
                 </tfoot>

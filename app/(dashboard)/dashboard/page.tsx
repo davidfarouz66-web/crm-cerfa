@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { FileText, Users, TrendingUp, Euro, ArrowRight } from "lucide-react";
-import BrandMark from "@/components/BrandMark";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { formatMontant, formatDate } from "@/lib/utils";
@@ -89,7 +88,7 @@ export default function DashboardPage() {
             setError(false);
             window.location.reload();
           }}
-          className="text-blue-600 text-sm underline"
+          className="text-brand-600 text-sm underline"
         >
           Réessayer
         </button>
@@ -120,37 +119,34 @@ export default function DashboardPage() {
       label: "Total CERFA émis",
       value: data.totalCerfa,
       icon: FileText,
-      color: "bg-blue-500",
+      color: "bg-brand-700",
       sub: "Actifs, toutes années",
     },
     {
       label: `CERFA ${data.annee}`,
       value: data.cerfasAnnee,
       icon: TrendingUp,
-      color: "bg-emerald-500",
+      color: "bg-brand-500",
       sub: "Reçus actifs",
     },
     {
       label: `Montant des reçus`,
       value: formatMontant(data.totalDonsAnnee),
       icon: Euro,
-      color: "bg-violet-500",
+      color: "bg-brand-900",
       sub: `En ${data.annee - 1} · ${formatMontant(data.previous)}`,
     },
     {
       label: "Donateurs",
       value: data.totalDonateurs,
       icon: Users,
-      color: "bg-orange-500",
+      color: "bg-[#ae411c]",
       sub: "Enregistrés",
     },
   ];
 
   return (
     <div className="p-4 md:p-8">
-      <div className="md:hidden mb-3">
-        <BrandMark width={155} />
-      </div>
       <div className="rounded-3xl bg-[#103e43] text-white mb-5 p-5 md:p-7">
         <div className="flex items-center justify-between gap-3">
           <div>
@@ -296,7 +292,7 @@ export default function DashboardPage() {
           <h2 className="font-semibold text-slate-700">Derniers CERFA émis</h2>
           <Link
             href="/cerfa"
-            className="text-sm text-blue-600 hover:text-blue-700 flex items-center gap-1"
+            className="text-sm text-brand-600 hover:text-brand-700 flex items-center gap-1"
           >
             Voir tout <ArrowRight size={14} />
           </Link>
@@ -333,7 +329,7 @@ export default function DashboardPage() {
               <p>Aucun CERFA généré pour l&apos;instant</p>
               <Link
                 href="/cerfa/nouveau"
-                className="text-blue-600 text-sm mt-2 inline-block hover:underline"
+                className="text-brand-600 text-sm mt-2 inline-block hover:underline"
               >
                 Créer le premier CERFA →
               </Link>

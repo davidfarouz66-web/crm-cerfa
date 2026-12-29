@@ -4,8 +4,8 @@
   "description": "Gestion des dons et reçus fiscaux",
   "start_url": "/dashboard",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#1e40af",
+  "background_color": "#f7f8f5",
+  "theme_color": "#103e43",
   "orientation": "portrait",
   "icons": [
     {

@@ -22,7 +22,7 @@ export default function OpenInBrowser() {
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-end justify-center p-4">
       <div className="bg-white rounded-2xl p-6 w-full max-w-sm shadow-xl text-center space-y-4">
-        <div className="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center mx-auto">
+        <div className="w-14 h-14 bg-brand-100 rounded-full flex items-center justify-center mx-auto">
           <span className="text-3xl">🌐</span>
         </div>
         <h2 className="text-lg font-bold text-slate-800">Ouvrir dans votre navigateur</h2>
@@ -33,7 +33,7 @@ export default function OpenInBrowser() {
           href={window.location.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="block bg-blue-600 text-white py-3 px-6 rounded-xl font-semibold text-sm hover:bg-blue-700 transition-colors"
+          className="block bg-brand-600 text-white py-3 px-6 rounded-xl font-semibold text-sm hover:bg-brand-700 transition-colors"
         >
           Ouvrir dans Safari / Chrome
         </a>

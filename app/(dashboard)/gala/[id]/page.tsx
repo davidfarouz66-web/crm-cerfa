@@ -53,7 +53,7 @@ export default function GalaDetailPage() {
   const [dateEvenement, setDateEvenement] = useState("");
   const [lieu, setLieu] = useState("");
   const [typeProjet, setTypeProjet] = useState("general");
-  const [couleurPrimaire, setCouleurPrimaire] = useState("#1e3a8a");
+  const [couleurPrimaire, setCouleurPrimaire] = useState("#103e43");
   const [couleurSecondaire, setCouleurSecondaire] = useState("#ffffff");
   const [actif, setActif] = useState(false);
   const [promesseEnabled, setPromesseEnabled] = useState(false);
@@ -130,7 +130,7 @@ export default function GalaDetailPage() {
         {error}
       </div>
     </div>
-  ) : <div className="flex justify-center py-24"><div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" /></div>;
+  ) : <div className="flex justify-center py-24"><div className="w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full animate-spin" /></div>;
 
   const publicOrigin = CANONICAL_PUBLIC_ORIGIN;
   const donUrl = gala.alias ? publicOrigin+"/c/"+gala.alias : `${publicOrigin}/campagnes/${id}/don`;
@@ -166,11 +166,11 @@ export default function GalaDetailPage() {
             <Monitor size={13} /> Projecteur
           </a>
           <a href={`/campagnes/${id}/saisie`} target="_blank" rel="noreferrer"
-            className="flex items-center justify-center gap-1.5 bg-purple-600 text-white py-2 rounded-xl text-xs font-semibold hover:bg-purple-700">
+            className="flex items-center justify-center gap-1.5 bg-brand-600 text-white py-2 rounded-xl text-xs font-semibold hover:bg-brand-700">
             <Smartphone size={13} /> Saisie staff
           </a>
           <a href={`/campagnes/${id}/don`} target="_blank" rel="noreferrer"
-            className="flex items-center justify-center gap-1.5 bg-blue-600 text-white py-2 rounded-xl text-xs font-semibold hover:bg-blue-700">
+            className="flex items-center justify-center gap-1.5 bg-brand-600 text-white py-2 rounded-xl text-xs font-semibold hover:bg-brand-700">
             Page don
           </a>
         </div>
@@ -187,11 +187,11 @@ export default function GalaDetailPage() {
             <p className="text-xs font-mono text-slate-600 break-all mb-3">{donUrl}</p>
             <div className="flex flex-col sm:flex-row gap-2">
               <button onClick={copyLink}
-                className="flex items-center justify-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 bg-blue-50 px-3 py-2 rounded-lg">
+                className="flex items-center justify-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-700 bg-brand-50 px-3 py-2 rounded-lg">
                 <Link2 size={12} /> {copiedLink ? "Copié !" : "Copier"}
               </button>
               <a href={`/api/gala/${id}/pdf/affiche`} target="_blank"
-                className="flex items-center justify-center gap-1.5 text-xs font-semibold text-purple-600 hover:text-purple-700 bg-purple-50 px-3 py-2 rounded-lg">
+                className="flex items-center justify-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-700 bg-brand-50 px-3 py-2 rounded-lg">
                 <FileDown size={12} /> Affiche PDF
               </a>
             </div>
@@ -206,12 +206,12 @@ export default function GalaDetailPage() {
         <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 space-y-4">
           <h2 className="text-sm font-semibold text-slate-700">Informations générales</h2>
           <input value={titre} onChange={e => setTitre(e.target.value)} placeholder="Titre *" required
-            className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
           <div>
             <label className="text-xs text-slate-500 mb-2 flex items-center gap-1.5">
               <ImageIcon size={13} /> Image principale de la campagne
             </label>
-            <label className="relative block border-2 border-dashed border-slate-200 rounded-xl overflow-hidden cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition-all">
+            <label className="relative block border-2 border-dashed border-slate-200 rounded-xl overflow-hidden cursor-pointer hover:border-brand-400 hover:bg-brand-50 transition-all">
               {campaignImageUrl ? (
                 <>
                   <Image unoptimized src={campaignImageUrl} alt="Image de campagne" width={1200} height={675} className="w-full aspect-video object-cover" />
@@ -222,7 +222,7 @@ export default function GalaDetailPage() {
                 </>
               ) : (
                 <div className="aspect-video flex flex-col items-center justify-center text-slate-400">
-                  {uploadingCover ? <Loader2 size={24} className="animate-spin text-blue-500" /> : <Upload size={24} />}
+                  {uploadingCover ? <Loader2 size={24} className="animate-spin text-brand-500" /> : <Upload size={24} />}
                   <p className="text-xs mt-2">Ajouter une image</p>
                 </div>
               )}
@@ -234,32 +234,32 @@ export default function GalaDetailPage() {
             <label className="text-xs text-slate-500 mb-1 block">Message de cause affiché sur la page de don</label>
             <textarea value={description} onChange={e => setDescription(e.target.value)}
             placeholder="Expliquez la cause, pourquoi cette collecte existe, à quoi l'argent va servir, et pourquoi il faut participer maintenant."
-            rows={4} className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" />
+            rows={4} className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none" />
           </div>
           <div>
             <label className="text-xs text-slate-500 mb-1 block">Vidéo de présentation (lien YouTube ou Vimeo)</label>
             <input value={videoUrl} onChange={e => setVideoUrl(e.target.value)}
               placeholder="https://youtube.com/watch?v=..."
-              className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-xs text-slate-500 mb-1 block">Objectif (€)</label>
               <input type="number" value={objectif} onChange={e => setObjectif(e.target.value)} min="1" required
-                className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
             </div>
             <div>
               <label className="text-xs text-slate-500 mb-1 block">Date de l&apos;événement</label>
               <input type="datetime-local" value={dateEvenement} onChange={e => setDateEvenement(e.target.value)}
-                className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
             </div>
           </div>
           <input value={lieu} onChange={e => setLieu(e.target.value)} placeholder="Lieu"
-            className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
           <div>
             <label className="text-xs text-slate-500 mb-1 block">Type de projet</label>
             <select value={typeProjet} onChange={e => setTypeProjet(e.target.value)}
-              className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+              className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white">
               {PROJECT_TYPES.map(type => (
                 <option key={type.value} value={type.value}>{type.label}</option>
               ))}

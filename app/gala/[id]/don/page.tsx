@@ -110,7 +110,7 @@ function Field({
 }
 
 const inputClass =
-  "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100";
+  "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100";
 
 function getRemainingTime(targetDate: string) {
   const difference = Math.max(0, new Date(targetDate).getTime() - Date.now());
@@ -353,7 +353,7 @@ export default function DonPage() {
 
   if (!gala) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-blue-50 p-4">
+      <main className="flex min-h-screen items-center justify-center bg-brand-50 p-4">
         {loadError ? (
           <div
             role="alert"
@@ -363,7 +363,7 @@ export default function DonPage() {
           </div>
         ) : (
           <Loader2
-            className="h-9 w-9 animate-spin text-blue-700"
+            className="h-9 w-9 animate-spin text-brand-700"
             aria-label="Chargement"
           />
         )}
@@ -581,7 +581,7 @@ export default function DonPage() {
                         type="button"
                         onClick={() => setTypePersonne("particulier")}
                         aria-pressed={typePersonne === "particulier"}
-                        className={`min-h-11 rounded-lg text-sm font-bold transition ${typePersonne === "particulier" ? "bg-white text-blue-800 shadow-sm" : "text-slate-600"}`}
+                        className={`min-h-11 rounded-lg text-sm font-bold transition ${typePersonne === "particulier" ? "bg-white text-brand-800 shadow-sm" : "text-slate-600"}`}
                       >
                         {t("Particulier")}
                       </button>
@@ -589,7 +589,7 @@ export default function DonPage() {
                         type="button"
                         onClick={() => setTypePersonne("societe")}
                         aria-pressed={typePersonne === "societe"}
-                        className={`min-h-11 rounded-lg text-sm font-bold transition ${typePersonne === "societe" ? "bg-white text-blue-800 shadow-sm" : "text-slate-600"}`}
+                        className={`min-h-11 rounded-lg text-sm font-bold transition ${typePersonne === "societe" ? "bg-white text-brand-800 shadow-sm" : "text-slate-600"}`}
                       >
                         {t("Société")}
                       </button>
@@ -680,21 +680,21 @@ export default function DonPage() {
                   </div>
 
                   {receiptAvailable && (
-                    <div className="rounded-xl border border-blue-100 bg-blue-50 p-4">
-                      <label className="flex cursor-pointer items-start gap-3 text-sm font-bold text-blue-950">
+                    <div className="rounded-xl border border-brand-100 bg-brand-50 p-4">
+                      <label className="flex cursor-pointer items-start gap-3 text-sm font-bold text-brand-950">
                         <input
                           type="checkbox"
                           checked={cerfaDemande}
                           onChange={(event) =>
                             setCerfaDemande(event.target.checked)
                           }
-                          className="mt-0.5 h-5 w-5 rounded border-blue-300 text-blue-700 focus:ring-blue-500"
+                          className="mt-0.5 h-5 w-5 rounded border-brand-300 text-brand-700 focus:ring-brand-500"
                         />
                         <span>{t("Je souhaite recevoir un reçu fiscal")}</span>
                       </label>
                       {cerfaDemande && (
                         <div className="mt-4 grid gap-4">
-                          <p className="text-xs leading-relaxed text-blue-900">
+                          <p className="text-xs leading-relaxed text-brand-900">
                             {t(
                               "Votre adresse est nécessaire pour établir le reçu fiscal. Celui-ci sera envoyé par email après confirmation du paiement.",
                             )}
@@ -754,7 +754,7 @@ export default function DonPage() {
                   {!pledge && (
                     <>
                       <details className="group rounded-xl border border-slate-200 bg-slate-50">
-                        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-4 text-sm font-extrabold text-slate-800 focus:outline-none focus:ring-4 focus:ring-blue-100">
+                        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-4 text-sm font-extrabold text-slate-800 focus:outline-none focus:ring-4 focus:ring-brand-100">
                           {t("Personnaliser mon don")}
                           <ChevronDown
                             size={18}
@@ -792,7 +792,7 @@ export default function DonPage() {
                               onChange={(event) =>
                                 setAnonyme(event.target.checked)
                               }
-                              className="mt-0.5 h-5 w-5 rounded border-slate-300 text-blue-700 focus:ring-blue-500"
+                              className="mt-0.5 h-5 w-5 rounded border-slate-300 text-brand-700 focus:ring-brand-500"
                             />
                             <span>
                               {t("Ne pas afficher mon nom publiquement")}
@@ -820,7 +820,7 @@ export default function DonPage() {
                                 type="button"
                                 onClick={() => setModePaiement("stripe")}
                                 aria-pressed={selectedPaymentMode === "stripe"}
-                                className={`min-h-12 rounded-xl border-2 px-3 text-sm font-bold transition ${selectedPaymentMode === "stripe" ? "border-blue-700 bg-blue-700 text-white" : "border-slate-200 bg-white text-slate-700"}`}
+                                className={`min-h-12 rounded-xl border-2 px-3 text-sm font-bold transition ${selectedPaymentMode === "stripe" ? "border-brand-700 bg-brand-700 text-white" : "border-slate-200 bg-white text-slate-700"}`}
                               >
                                 <span className="flex items-center justify-center gap-2">
                                   <CreditCard size={17} /> {t("Carte bancaire")}
@@ -832,7 +832,7 @@ export default function DonPage() {
                                 type="button"
                                 onClick={() => setModePaiement("sepa")}
                                 aria-pressed={selectedPaymentMode === "sepa"}
-                                className={`min-h-12 rounded-xl border-2 px-3 text-sm font-bold transition ${selectedPaymentMode === "sepa" ? "border-blue-700 bg-blue-700 text-white" : "border-slate-200 bg-white text-slate-700"}`}
+                                className={`min-h-12 rounded-xl border-2 px-3 text-sm font-bold transition ${selectedPaymentMode === "sepa" ? "border-brand-700 bg-brand-700 text-white" : "border-slate-200 bg-white text-slate-700"}`}
                               >
                                 <span className="flex items-center justify-center gap-2">
                                   <Building2 size={17} /> Pay by Bank
@@ -881,7 +881,7 @@ export default function DonPage() {
                       montantNombre <= 0 ||
                       (!pledge && !stripeReady && !gocardlessReady)
                     }
-                    className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 text-lg font-extrabold text-white shadow-lg shadow-blue-200 transition hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-200 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
+                    className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-brand-700 px-4 text-lg font-extrabold text-white shadow-lg shadow-brand-200 transition hover:bg-brand-800 focus:outline-none focus:ring-4 focus:ring-brand-200 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
                   >
                     {loading && <Loader2 size={19} className="animate-spin" />}
                     {loading
@@ -937,8 +937,8 @@ export default function DonPage() {
             </article>
           )}
           {detailParagraphs.length > 0 && (
-            <article className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:p-7">
-              <h2 className="flex items-center gap-2 text-xl font-extrabold text-blue-950">
+            <article className="rounded-2xl border border-brand-100 bg-white p-5 shadow-sm sm:p-7">
+              <h2 className="flex items-center gap-2 text-xl font-extrabold text-brand-950">
                 <Heart size={20} /> {t("Pourquoi cette collecte ?")}
               </h2>
               <div className="mt-4 space-y-4 text-[15px] leading-7 text-slate-600">
@@ -970,7 +970,7 @@ export default function DonPage() {
                           {new Date(don.createdAt).toLocaleDateString(lang)}
                         </p>
                       </div>
-                      <span className="shrink-0 font-extrabold text-blue-800">
+                      <span className="shrink-0 font-extrabold text-brand-800">
                         {fmt(don.montant)}
                       </span>
                     </div>
@@ -978,7 +978,7 @@ export default function DonPage() {
                       <p className="mt-3 flex gap-2 text-sm leading-relaxed text-slate-600">
                         <MessageCircle
                           size={15}
-                          className="mt-0.5 shrink-0 text-blue-600"
+                          className="mt-0.5 shrink-0 text-brand-600"
                         />{" "}
                         {don.message}
                       </p>

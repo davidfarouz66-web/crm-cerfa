@@ -3,14 +3,49 @@
 @source "../components";
 @source "../lib";
 
+@theme {
+  --color-brand-50: #eff8f5;
+  --color-brand-100: #ddf1ea;
+  --color-brand-200: #b6dfd5;
+  --color-brand-300: #83c7bb;
+  --color-brand-400: #4aafa0;
+  --color-brand-500: #158378;
+  --color-brand-600: #10695f;
+  --color-brand-700: #0e584f;
+  --color-brand-800: #104b49;
+  --color-brand-900: #103e43;
+  --color-brand-950: #092e32;
+}
+
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --primary: #1e40af;
-  --primary-light: #dbeafe;
-  --sidebar-bg: #1e293b;
-  --sidebar-text: #94a3b8;
-  --sidebar-active: #3b82f6;
+  --background: #f7f8f5;
+  --foreground: #192f2a;
+  --primary: var(--color-brand-600);
+  --primary-light: var(--color-brand-100);
+  accent-color: var(--primary);
+}
+
+@layer base {
+  .crm-shell :is(input, select, textarea):focus-visible {
+    outline-color: var(--color-brand-600);
+  }
+  .crm-shell a:focus-visible, .crm-shell button:focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+}
+
+.crm-shell {
+  --color-slate-50: #f6f8f6;
+  --color-slate-100: #edf2ef;
+  --color-slate-200: #dae4df;
+  --color-slate-300: #bdcfc9;
+  --color-slate-400: #687e79;
+  --color-slate-500: #566d68;
+  --color-slate-600: #415955;
+  --color-slate-700: #304c48;
+  --color-slate-800: #1b3e3a;
+  --color-slate-900: #102f2e;
 }
 
 * {
@@ -213,12 +248,12 @@ button:not(:disabled) {
 .giving .giveAction:hover {
   filter: brightness(0.92);
 }
-.giving .bg-blue-600,
-.giving .bg-blue-700 {
+.giving .bg-brand-600,
+.giving .bg-brand-700 {
   background: var(--tone);
 }
-.giving .text-blue-700,
-.giving .text-blue-800 {
+.giving .text-brand-700,
+.giving .text-brand-800 {
   color: var(--tone);
 }
 @media (max-width: 900px) {
@@ -272,7 +307,7 @@ button:not(:disabled) {
 
 .mobile-drawer {
   position: fixed;
-  inset: 0 0 0 auto;
+  inset: 0 auto 0 0;
   margin: 0;
   width: min(86vw, 22rem);
   max-width: none;
@@ -280,10 +315,10 @@ button:not(:disabled) {
   max-height: none;
   padding: 0;
   border: none;
-  border-radius: 22px 0 0 22px;
+  border-radius: 0 22px 22px 0;
   overflow: hidden;
   background: white;
-  box-shadow: -10px 0 40px rgb(15 23 42 / 14%);
+  box-shadow: 10px 0 40px rgb(15 23 42 / 14%);
 }
 .mobile-drawer::backdrop {
   background: rgb(15 23 42 / 45%);
@@ -294,8 +329,7 @@ button:not(:disabled) {
   height: 100%;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right)
-    env(safe-area-inset-bottom) 0;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 html:has(.mobile-drawer[open]),
 body:has(.mobile-drawer[open]) {
@@ -303,11 +337,11 @@ body:has(.mobile-drawer[open]) {
 }
 @media (prefers-reduced-motion: no-preference) {
   .mobile-drawer[open] {
-    animation: slideIn 215ms ease-out;
+    animation: menuFromLeft 215ms ease-out;
   }
-  @keyframes slideIn {
+  @keyframes menuFromLeft {
     from {
-      transform: translateX(100%);
+      transform: translateX(-100%);
     }
   }
 }

@@ -227,7 +227,7 @@ export default function GalaPage() {
     });
   }, [galas, query, selectedType]);
 
-  if (loading) return <div className="flex justify-center py-24"><div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" /></div>;
+  if (loading) return <div className="flex justify-center py-24"><div className="w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full animate-spin" /></div>;
 
   if (error) return (
     <div className="p-4 md:p-8 max-w-5xl mx-auto">
@@ -454,7 +454,7 @@ export default function GalaPage() {
                     <Smartphone size={13} /> Saisie staff
                   </a>
                   <a href={`/campagnes/${g.id}/don`} target="_blank" rel="noreferrer"
-                    className="flex items-center justify-center gap-1.5 bg-blue-600 text-white px-3 py-2.5 rounded-lg text-xs font-semibold hover:bg-blue-700 transition-colors">
+                    className="flex items-center justify-center gap-1.5 bg-brand-600 text-white px-3 py-2.5 rounded-lg text-xs font-semibold hover:bg-brand-700 transition-colors">
                     Page don
                   </a>
                 </div>
@@ -467,7 +467,7 @@ export default function GalaPage() {
                     </p>
                     <p className="text-xs font-mono text-slate-500 break-all">{donUrl}</p>
                     <button onClick={() => copyLink(g.id)}
-                      className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700">
+                      className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-700">
                       <Link2 size={12} />
                       {copiedId === g.id ? "Copié !" : "Copier le lien"}
                     </button>

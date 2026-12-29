@@ -26,7 +26,7 @@ export default function ViewAsBanner() {
   }
 
   return (
-    <div className="bg-blue-600 text-white px-4 py-2 flex items-center justify-between gap-3 text-sm font-medium sticky top-0 z-50">
+    <div className="bg-brand-600 text-white px-4 py-2 flex items-center justify-between gap-3 text-sm font-medium sticky top-0 z-50">
       <div className="flex items-center gap-2">
         <Pencil size={15} />
         <span>Mode édition — <strong>{nom}</strong></span>

@@ -88,7 +88,7 @@ export default function EditCerfaPage() {
 
   if (loading) return (
     <div className="flex justify-center py-20">
-      <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+      <div className="w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full animate-spin" />
     </div>
   );
 
@@ -109,14 +109,14 @@ export default function EditCerfaPage() {
             <label className="block text-sm font-medium text-slate-700 mb-1.5">Date du paiement</label>
             <input type="date" required value={form.dateDon}
               onChange={(e) => setForm({ ...form, dateDon: e.target.value })}
-              className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
             <p className="text-xs text-slate-400 mt-1">Virement / chèque / espèces</p>
           </div>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1.5">Date d&apos;émission du reçu</label>
             <input type="date" required value={form.dateEmission}
               onChange={(e) => setForm({ ...form, dateEmission: e.target.value })}
-              className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
             <p className="text-xs text-slate-400 mt-1">Date de signature</p>
           </div>
         </div>
@@ -127,7 +127,7 @@ export default function EditCerfaPage() {
           <input type="number" required min="0.01" step="0.01" value={form.montant}
             onChange={(e) => setForm({ ...form, montant: e.target.value })}
             inputMode="decimal"
-            className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
         </div>
 
         {/* Mode de paiement */}
@@ -136,7 +136,7 @@ export default function EditCerfaPage() {
           <div className="grid grid-cols-2 gap-2">
             {MODES.map((m) => (
               <label key={m.value} className={`flex items-center justify-center p-2.5 border-2 rounded-xl cursor-pointer text-sm transition-all ${
-                form.modePaiement === m.value ? "border-blue-500 bg-blue-50 text-blue-700 font-medium" : "border-slate-200 text-slate-600 hover:border-slate-300"
+                form.modePaiement === m.value ? "border-brand-500 bg-brand-50 text-brand-700 font-medium" : "border-slate-200 text-slate-600 hover:border-slate-300"
               }`}>
                 <input type="radio" name="modePaiement" value={m.value} checked={form.modePaiement === m.value}
                   onChange={() => setForm({ ...form, modePaiement: m.value })} className="sr-only" />
@@ -152,7 +152,7 @@ export default function EditCerfaPage() {
           <div className="grid grid-cols-3 gap-2">
             {ARTICLES.map((a) => (
               <label key={a.value} className={`flex items-center justify-center p-2.5 border-2 rounded-xl cursor-pointer text-xs text-center transition-all ${
-                form.articleFiscal === a.value ? "border-blue-500 bg-blue-50 text-blue-700 font-medium" : "border-slate-200 text-slate-600 hover:border-slate-300"
+                form.articleFiscal === a.value ? "border-brand-500 bg-brand-50 text-brand-700 font-medium" : "border-slate-200 text-slate-600 hover:border-slate-300"
               }`}>
                 <input type="radio" name="articleFiscal" value={a.value} checked={form.articleFiscal === a.value}
                   onChange={() => setForm({ ...form, articleFiscal: a.value })} className="sr-only" />
@@ -166,7 +166,7 @@ export default function EditCerfaPage() {
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1.5">Nature du don</label>
           <select value={form.natureDon} onChange={(e) => setForm({ ...form, natureDon: e.target.value })}
-            className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+            className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white">
             {NATURES.map((n) => <option key={n.value} value={n.value}>{n.label}</option>)}
           </select>
         </div>
@@ -175,7 +175,7 @@ export default function EditCerfaPage() {
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1.5">Forme du don</label>
           <select value={form.formeDon} onChange={(e) => setForm({ ...form, formeDon: e.target.value })}
-            className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+            className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white">
             {FORMES.map((f) => <option key={f.value} value={f.value}>{f.label}</option>)}
           </select>
         </div>
@@ -186,7 +186,7 @@ export default function EditCerfaPage() {
           <input type="text" value={form.objetDon}
             onChange={(e) => setForm({ ...form, objetDon: e.target.value })}
             placeholder="Ex : achat de matériel scolaire"
-            className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
         </div>
 
         {error && <p className="text-sm text-red-600 bg-red-50 px-4 py-2.5 rounded-xl">{error}</p>}
@@ -197,7 +197,7 @@ export default function EditCerfaPage() {
             Annuler
           </Link>
           <button type="submit" disabled={saving}
-            className="flex-1 flex items-center justify-center gap-2 bg-blue-600 text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-blue-700 disabled:opacity-50 transition-colors">
+            className="flex-1 flex items-center justify-center gap-2 bg-brand-600 text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-700 disabled:opacity-50 transition-colors">
             {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
             {saving ? "Enregistrement…" : "Enregistrer"}
           </button>

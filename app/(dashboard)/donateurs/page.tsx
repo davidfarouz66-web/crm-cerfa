@@ -105,7 +105,7 @@ export default function DonateursPage() {
           </Link>
           <Link
             href="/donateurs/nouveau"
-            className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-blue-700 transition-colors shadow-sm"
+            className="flex items-center gap-2 bg-brand-600 text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-700 transition-colors shadow-sm"
           >
             <UserPlus size={16} />
             <span>Ajouter</span>
@@ -146,7 +146,7 @@ export default function DonateursPage() {
           value={q}
           onChange={(e) => handleSearch(e.target.value)}
           placeholder="Rechercher un donateur..."
-          className="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white text-slate-800 text-sm"
+          className="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white text-slate-800 text-sm"
         />
       </div>
 
@@ -181,7 +181,7 @@ export default function DonateursPage() {
                 <div className="flex items-center gap-3 min-w-0">
                   <div
                     className={`w-9 h-9 shrink-0 rounded-full flex items-center justify-center text-white font-bold text-sm ${
-                      d.type === "entreprise" ? "bg-violet-500" : "bg-blue-500"
+                      d.type === "entreprise" ? "bg-brand-500" : "bg-brand-500"
                     }`}
                   >
                     {getNom(d).charAt(0).toUpperCase()}
@@ -210,7 +210,7 @@ export default function DonateursPage() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0 ml-2">
-                  <span className="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded-full font-medium whitespace-nowrap">
+                  <span className="text-xs bg-brand-50 text-brand-700 px-2 py-1 rounded-full font-medium whitespace-nowrap">
                     {d._count.cerfas} CERFA
                   </span>
                   <ChevronRight size={16} className="text-slate-400" />
@@ -222,7 +222,7 @@ export default function DonateursPage() {
                 <p className="mb-2">Aucun donateur trouvé</p>
                 <Link
                   href="/donateurs/nouveau"
-                  className="text-blue-600 text-sm hover:underline"
+                  className="text-brand-600 text-sm hover:underline"
                 >
                   Ajouter le premier donateur →
                 </Link>

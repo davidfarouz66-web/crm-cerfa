@@ -108,7 +108,7 @@ export default function CerfaListPage() {
         </div>
         <Link
           href="/cerfa/nouveau"
-          className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-blue-700 transition-colors shadow-sm"
+          className="flex items-center gap-2 bg-brand-600 text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-700 transition-colors shadow-sm"
         >
           <FilePlus size={16} />
           <span>Nouveau</span>
@@ -130,7 +130,7 @@ export default function CerfaListPage() {
           value={q}
           onChange={(e) => handleSearch(e.target.value)}
           placeholder="Rechercher par n° CERFA, nom..."
-          className="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white text-slate-800 text-sm"
+          className="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white text-slate-800 text-sm"
         />
       </div>
 
@@ -165,12 +165,12 @@ export default function CerfaListPage() {
                   className="flex-1 flex items-center gap-3 min-w-0 hover:opacity-80 transition-opacity"
                 >
                   <div
-                    className={`w-9 h-9 shrink-0 rounded-xl flex items-center justify-center ${c.status === "annulé" ? "bg-red-50" : "bg-blue-50"}`}
+                    className={`w-9 h-9 shrink-0 rounded-xl flex items-center justify-center ${c.status === "annulé" ? "bg-red-50" : "bg-brand-50"}`}
                   >
                     {c.status === "annulé" ? (
                       <Ban size={14} className="text-red-400" />
                     ) : (
-                      <span className="text-blue-600 text-xs font-bold">
+                      <span className="text-brand-600 text-xs font-bold">
                         PDF
                       </span>
                     )}
@@ -208,7 +208,7 @@ export default function CerfaListPage() {
                       href={c.pdfPath}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-1.5 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors"
+                      className="p-1.5 rounded-lg bg-brand-50 text-brand-600 hover:bg-brand-100 transition-colors"
                     >
                       <Download size={14} />
                     </a>
@@ -227,7 +227,7 @@ export default function CerfaListPage() {
                 <p className="mb-2">Aucun CERFA trouvé</p>
                 <Link
                   href="/cerfa/nouveau"
-                  className="text-blue-600 text-sm hover:underline"
+                  className="text-brand-600 text-sm hover:underline"
                 >
                   Créer le premier CERFA →
                 </Link>

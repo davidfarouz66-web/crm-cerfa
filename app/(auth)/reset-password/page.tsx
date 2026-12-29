@@ -2,6 +2,7 @@
 
 import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import BrandMark from "@/components/BrandMark";
 import Link from "next/link";
 import { Loader2, Eye, EyeOff } from "lucide-react";
 
@@ -41,7 +42,7 @@ function ResetForm() {
   if (!token) return (
     <div className="text-center space-y-3">
       <p className="text-red-600 font-medium">Lien invalide.</p>
-      <Link href="/forgot-password" className="text-blue-600 text-sm underline">Faire une nouvelle demande</Link>
+      <Link href="/forgot-password" className="text-brand-600 text-sm underline">Faire une nouvelle demande</Link>
     </div>
   );
 
@@ -65,7 +66,7 @@ function ResetForm() {
             <input
               type={show ? "text" : "password"} required value={password}
               onChange={e => setPassword(e.target.value)} placeholder="••••••••"
-              className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm pr-10"
+              className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm pr-10"
             />
             <button type="button" onClick={() => setShow(s => !s)}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
@@ -78,14 +79,14 @@ function ResetForm() {
           <input
             type={show ? "text" : "password"} required value={confirm}
             onChange={e => setConfirm(e.target.value)} placeholder="••••••••"
-            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+            className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm"
           />
         </div>
 
         {error && <p className="text-sm text-red-600 bg-red-50 px-3 py-2 rounded-lg">{error}</p>}
 
         <button type="submit" disabled={loading}
-          className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition-colors disabled:opacity-60 flex items-center justify-center gap-2">
+          className="w-full bg-brand-600 text-white py-3 rounded-xl font-semibold hover:bg-brand-700 transition-colors disabled:opacity-60 flex items-center justify-center gap-2">
           {loading && <Loader2 size={16} className="animate-spin" />}
           {loading ? "Enregistrement..." : "Enregistrer le mot de passe"}
         </button>
@@ -96,10 +97,11 @@ function ResetForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#faf6f0] flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
+        <div className="mb-5 flex justify-center"><BrandMark width={220} /></div>
         <div className="bg-white rounded-2xl shadow-xl p-8">
-          <Suspense fallback={<div className="flex justify-center py-8"><Loader2 className="animate-spin text-blue-500" /></div>}>
+          <Suspense fallback={<div className="flex justify-center py-8"><Loader2 className="animate-spin text-brand-500" /></div>}>
             <ResetForm />
           </Suspense>
         </div>

@@ -122,7 +122,7 @@ export default function ImportPage() {
       {/* Étape 1 — Télécharger le modèle */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-4">
         <div className="flex items-center gap-3 mb-4">
-          <span className="w-7 h-7 rounded-full bg-blue-100 text-blue-600 text-sm font-bold flex items-center justify-center">
+          <span className="w-7 h-7 rounded-full bg-brand-100 text-brand-600 text-sm font-bold flex items-center justify-center">
             1
           </span>
           <h2 className="font-semibold text-slate-700">
@@ -168,7 +168,7 @@ export default function ImportPage() {
       {/* Étape 2 — Uploader le fichier */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-4">
         <div className="flex items-center gap-3 mb-4">
-          <span className="w-7 h-7 rounded-full bg-blue-100 text-blue-600 text-sm font-bold flex items-center justify-center">
+          <span className="w-7 h-7 rounded-full bg-brand-100 text-brand-600 text-sm font-bold flex items-center justify-center">
             2
           </span>
           <h2 className="font-semibold text-slate-700">
@@ -181,8 +181,8 @@ export default function ImportPage() {
           onClick={() => inputRef.current?.click()}
           className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors ${
             file
-              ? "border-blue-300 bg-blue-50"
-              : "border-slate-200 hover:border-blue-300 hover:bg-slate-50"
+              ? "border-brand-300 bg-brand-50"
+              : "border-slate-200 hover:border-brand-300 hover:bg-slate-50"
           }`}
         >
           <input
@@ -196,7 +196,7 @@ export default function ImportPage() {
           />
           {file ? (
             <div className="flex items-center justify-center gap-3">
-              <FileText size={24} className="text-blue-500" />
+              <FileText size={24} className="text-brand-500" />
               <div className="text-left">
                 <p className="font-medium text-slate-800 text-sm">
                   {file.name}
@@ -211,7 +211,7 @@ export default function ImportPage() {
               <Upload size={28} className="text-slate-300 mx-auto mb-2" />
               <p className="text-sm text-slate-500">
                 Glissez votre fichier CSV ici ou{" "}
-                <span className="text-blue-600 font-medium">
+                <span className="text-brand-600 font-medium">
                   cliquez pour parcourir
                 </span>
               </p>
@@ -226,7 +226,7 @@ export default function ImportPage() {
       {/* Étape 3 — Importer */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-6">
         <div className="flex items-center gap-3 mb-4">
-          <span className="w-7 h-7 rounded-full bg-blue-100 text-blue-600 text-sm font-bold flex items-center justify-center">
+          <span className="w-7 h-7 rounded-full bg-brand-100 text-brand-600 text-sm font-bold flex items-center justify-center">
             3
           </span>
           <h2 className="font-semibold text-slate-700">Lancez l&apos;import</h2>
@@ -243,7 +243,7 @@ export default function ImportPage() {
             (result?.preview &&
               (!!result.errors.length || !result.details.length))
           }
-          className="flex items-center gap-2 bg-blue-600 text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-blue-700 disabled:opacity-50 transition-colors"
+          className="flex items-center gap-2 bg-brand-600 text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-700 disabled:opacity-50 transition-colors"
         >
           {loading ? (
             <>

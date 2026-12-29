@@ -5,7 +5,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle, FileCheck2, Loader2, ShieldCheck } from "lucide-react";
 
-const inputClass = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100";
+const inputClass = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-100";
 const labelClass = "mb-1.5 block text-sm font-medium text-slate-700";
 
 export default function RegisterPage() {
@@ -55,16 +55,16 @@ export default function RegisterPage() {
               <p className="mx-auto mt-3 max-w-xl text-slate-600">
                 Votre demande et vos justificatifs vont être examinés manuellement. Votre compte restera en attente et aucun reçu fiscal ne pourra être émis avant validation.
               </p>
-              <Link href="/login" className="mt-7 inline-flex rounded-lg bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-[#8b3519]">
+              <Link href="/login" className="mt-7 inline-flex rounded-lg bg-brand-600 px-5 py-2.5 font-semibold text-white hover:bg-[#8b3519]">
                 Revenir à la connexion
               </Link>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="divide-y divide-slate-200">
-              <div className="bg-blue-50 px-5 py-4 md:px-8">
+              <div className="bg-brand-50 px-5 py-4 md:px-8">
                 <div className="flex gap-3">
-                  <ShieldCheck className="mt-0.5 shrink-0 text-blue-700" size={20} aria-hidden="true" />
-                  <p className="text-sm leading-6 text-blue-950">
+                  <ShieldCheck className="mt-0.5 shrink-0 text-brand-700" size={20} aria-hidden="true" />
+                  <p className="text-sm leading-6 text-brand-950">
                     Le dépôt de ce dossier ne constitue pas une reconnaissance de votre éligibilité au mécénat. Trouma Pro contrôle les pièces avant d’activer l’émission de reçus fiscaux. L’organisme reste responsable de la conformité des reçus qu’il émet.
                   </p>
                 </div>
@@ -139,11 +139,11 @@ export default function RegisterPage() {
                   <CheckField name="attestationResponsabilite">Je reconnais que l’organisme demeure seul responsable de son éligibilité fiscale et de la conformité des reçus émis. Je m’engage à signaler toute modification de situation.</CheckField>
                 </div>
                 {error && <div role="alert" className="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
-                <button type="submit" disabled={loading} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-[#8b3519] disabled:cursor-not-allowed disabled:opacity-60">
+                <button type="submit" disabled={loading} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-[#8b3519] disabled:cursor-not-allowed disabled:opacity-60">
                   {loading && <Loader2 size={18} className="animate-spin" aria-hidden="true" />}
                   {loading ? "Transmission du dossier…" : "Transmettre mon dossier"}
                 </button>
-                <p className="mt-4 text-center text-sm text-slate-500">Déjà inscrit ? <Link href="/login" className="font-medium text-blue-700 hover:underline">Se connecter</Link></p>
+                <p className="mt-4 text-center text-sm text-slate-500">Déjà inscrit ? <Link href="/login" className="font-medium text-brand-700 hover:underline">Se connecter</Link></p>
               </section>
             </form>
           )}
@@ -164,9 +164,9 @@ function SelectField({ label, name, children, ...props }: SelectProps) {
 }
 
 function FileField({ label, name, required }: { label: string; name: string; required?: boolean }) {
-  return <div><label htmlFor={name} className={labelClass}>{label}{required ? " *" : ""}</label><input id={name} name={name} type="file" accept="application/pdf,image/jpeg,image/png" required={required} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-blue-50 file:px-3 file:py-1.5 file:font-medium file:text-blue-700" /></div>;
+  return <div><label htmlFor={name} className={labelClass}>{label}{required ? " *" : ""}</label><input id={name} name={name} type="file" accept="application/pdf,image/jpeg,image/png" required={required} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:font-medium file:text-brand-700" /></div>;
 }
 
 function CheckField({ name, children }: { name: string; children: React.ReactNode }) {
-  return <label className="flex items-start gap-3 text-sm leading-6 text-slate-700"><input type="checkbox" name={name} required className="mt-1 h-4 w-4 shrink-0 accent-blue-600" /><span>{children}</span></label>;
+  return <label className="flex items-start gap-3 text-sm leading-6 text-slate-700"><input type="checkbox" name={name} required className="mt-1 h-4 w-4 shrink-0 accent-brand-600" /><span>{children}</span></label>;
 }

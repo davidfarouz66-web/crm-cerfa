@@ -98,7 +98,7 @@ export default function CommunicationPage() {
   return (
     <div className="mx-auto max-w-6xl p-4 md:p-8">
       <div className="mb-6 flex items-start gap-3">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-100 text-violet-700">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-100 text-brand-700">
           <Mail size={21} />
         </div>
         <div>
@@ -112,7 +112,7 @@ export default function CommunicationPage() {
       </div>
       <div className="mb-6 grid gap-4 md:grid-cols-3">
         <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <Users className="text-blue-600" size={20} />
+          <Users className="text-brand-600" size={20} />
           <p className="mt-3 text-2xl font-bold text-slate-900">
             {contactable}
           </p>
@@ -137,9 +137,9 @@ export default function CommunicationPage() {
         <Link
           href="/api/donateurs/export?format=csv"
           prefetch={false}
-          className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-blue-300 hover:bg-blue-50"
+          className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-brand-300 hover:bg-brand-50"
         >
-          <FileSpreadsheet className="text-blue-600" />
+          <FileSpreadsheet className="text-brand-600" />
           <span>
             <b className="block text-sm text-slate-800">Exporter en CSV</b>
             <span className="text-xs text-slate-500">
@@ -213,7 +213,7 @@ export default function CommunicationPage() {
               value={objet}
               onChange={(e) => setObjet(e.target.value)}
               placeholder="Ex. Notre nouvelle campagne solidaire"
-              className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:ring-2 focus:ring-violet-500"
+              className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:ring-2 focus:ring-brand-500"
             />
           </label>
           <label className="mt-4 block text-sm font-semibold text-slate-700">
@@ -225,7 +225,7 @@ export default function CommunicationPage() {
               value={contenu}
               onChange={(e) => setContenu(e.target.value)}
               placeholder="Rédigez votre message..."
-              className="mt-2 w-full resize-y rounded-xl border border-slate-200 px-4 py-3 font-normal leading-relaxed outline-none focus:ring-2 focus:ring-violet-500"
+              className="mt-2 w-full resize-y rounded-xl border border-slate-200 px-4 py-3 font-normal leading-relaxed outline-none focus:ring-2 focus:ring-brand-500"
             />
           </label>
           <label className="block my-3 text-sm">
@@ -244,7 +244,7 @@ export default function CommunicationPage() {
           </p>
           <button
             disabled={sending || contactable === 0}
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-bold text-white hover:bg-violet-700 disabled:opacity-50"
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-bold text-white hover:bg-brand-700 disabled:opacity-50"
           >
             {sending ? (
               <Loader2 size={17} className="animate-spin" />

@@ -65,8 +65,8 @@ const KPI_COLORS = {
   emerald: { bg: "bg-emerald-100", text: "text-emerald-600" },
   amber: { bg: "bg-amber-100", text: "text-amber-600" },
   slate: { bg: "bg-slate-100", text: "text-slate-600" },
-  indigo: { bg: "bg-indigo-100", text: "text-indigo-600" },
-  blue: { bg: "bg-blue-100", text: "text-blue-600" },
+  indigo: { bg: "bg-brand-100", text: "text-brand-600" },
+  blue: { bg: "bg-brand-100", text: "text-brand-600" },
 };
 
 export default function AdminPage() {
@@ -191,7 +191,7 @@ export default function AdminPage() {
   if (status === "loading" || loading) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="animate-spin w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full" />
+        <div className="animate-spin w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full" />
       </div>
     );
   }
@@ -282,7 +282,7 @@ export default function AdminPage() {
             <h1 className="text-lg md:text-xl font-bold text-slate-800">Super-Admin</h1>
             <p className="text-sm text-slate-500">Vue globale de tous les comptes</p>
           </div>
-          <span className="bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full">
+          <span className="bg-brand-100 text-brand-700 text-xs font-semibold px-3 py-1 rounded-full">
             {totalClients} asso{totalClients > 1 ? "s" : ""}
           </span>
         </div>
@@ -318,7 +318,7 @@ export default function AdminPage() {
             value={q}
             onChange={e => setQ(e.target.value)}
             placeholder="Rechercher…"
-            className="w-full pl-9 pr-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+            className="w-full pl-9 pr-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
           />
         </div>
 
@@ -355,8 +355,8 @@ export default function AdminPage() {
                     <p className="text-sm font-bold text-slate-800">{t.nbCerfas}</p>
                     <p className="text-xs text-slate-500">CERFA</p>
                   </div>
-                  <div className="bg-blue-50 rounded-lg p-2">
-                    <p className="text-sm font-bold text-blue-700 truncate">{formatMontant(t.totalDons)}</p>
+                  <div className="bg-brand-50 rounded-lg p-2">
+                    <p className="text-sm font-bold text-brand-700 truncate">{formatMontant(t.totalDons)}</p>
                     <p className="text-xs text-slate-500">Total</p>
                   </div>
                 </div>
@@ -382,7 +382,7 @@ export default function AdminPage() {
                   <button
                     onClick={() => consulter(t.tenantId, t.nom)}
                     disabled={consulting === t.tenantId}
-                    className="flex-1 inline-flex items-center justify-center gap-1 text-xs px-3 py-2 rounded-lg bg-blue-100 text-blue-700 hover:bg-blue-200 transition-colors disabled:opacity-50"
+                    className="flex-1 inline-flex items-center justify-center gap-1 text-xs px-3 py-2 rounded-lg bg-brand-100 text-brand-700 hover:bg-brand-200 transition-colors disabled:opacity-50"
                   >
                     <Eye size={12} /> Consulter
                   </button>
@@ -452,7 +452,7 @@ export default function AdminPage() {
                     </td>
                     <td className="px-4 py-3 text-right font-medium text-slate-700">{t.nbDonateurs}</td>
                     <td className="px-4 py-3 text-right font-medium text-slate-700">{t.nbCerfas}</td>
-                    <td className="px-4 py-3 text-right font-semibold text-blue-700">{formatMontant(t.totalDons)}</td>
+                    <td className="px-4 py-3 text-right font-semibold text-brand-700">{formatMontant(t.totalDons)}</td>
                     <td className="px-4 py-3">
                       {t.dernierNumero
                         ? <div>
@@ -472,7 +472,7 @@ export default function AdminPage() {
                           <FileText size={12} /> Dossier
                         </button>
                         <button onClick={() => consulter(t.tenantId, t.nom)} disabled={consulting === t.tenantId}
-                          className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg bg-blue-100 text-blue-700 hover:bg-blue-200 transition-colors disabled:opacity-50">
+                          className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg bg-brand-100 text-brand-700 hover:bg-brand-200 transition-colors disabled:opacity-50">
                           <Eye size={12} /> Consulter
                         </button>
                         {t.userStatus !== "active" && (
@@ -523,9 +523,9 @@ function DocumentLink({ tenantId, type, label, name }: { tenantId: string; type:
   }
   return (
     <a href={`/api/admin/tenants/${encodeURIComponent(tenantId)}/documents/${type}`} target="_blank" rel="noreferrer"
-      className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-xs text-blue-800 hover:bg-blue-100">
+      className="rounded-lg border border-brand-200 bg-brand-50 p-3 text-xs text-brand-800 hover:bg-brand-100">
       <span className="flex items-center gap-1 font-semibold">{label} <ExternalLink size={12} /></span>
-      <span className="mt-1 block truncate text-blue-600">{name}</span>
+      <span className="mt-1 block truncate text-brand-600">{name}</span>
     </a>
   );
 }

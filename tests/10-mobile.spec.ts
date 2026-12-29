@@ -16,34 +16,38 @@ test.describe("Mobile — Navigation", () => {
   test("les 4 onglets principaux sont visibles", async ({ page }) => {
     await page.goto("/dashboard");
     const mobileNav = page.locator("nav.mobile-nav");
-    await expect(mobileNav.getByText("Dashboard")).toBeVisible();
+    await expect(mobileNav.getByText("Accueil")).toBeVisible();
     await expect(mobileNav.getByText("Donateurs")).toBeVisible();
     await expect(mobileNav.getByText("Nouveau")).toBeVisible();
     await expect(mobileNav.getByText("CERFA")).toBeVisible();
   });
 
-  test("le bouton '...' ouvre le menu plus", async ({ page }) => {
+  test("le hamburger ouvre le menu à gauche", async ({ page }) => {
     await page.goto("/dashboard");
-    const moreBtn = page.locator("nav.mobile-nav button").last();
-    await moreBtn.click();
-    const drawer = page.getByRole("dialog", { name: "Menu supplémentaire" });
+    const menuButton = page.getByRole("button", { name: "Ouvrir le menu" });
+    const buttonBox = await menuButton.boundingBox();
+    expect(buttonBox!.x).toBeLessThan(30);
+    expect(buttonBox!.y).toBeLessThan(50);
+    await expect(page.locator("nav.mobile-nav button")).toHaveCount(0);
+    await menuButton.click();
+    const drawer = page.getByRole("dialog", { name: "Menu principal" });
     for (const label of ["Bilan", "Campagnes", "Liens de paiement", "Communication", "Import CSV", "Paramètres", "Déconnexion"]) {
       await expect(drawer.getByText(label, { exact: true })).toBeVisible();
     }
-    await expect.poll(async () => drawer.evaluate(el => Math.abs(el.getBoundingClientRect().right - innerWidth))).toBeLessThan(1);
+    await expect.poll(async () => drawer.evaluate(el => Math.abs(el.getBoundingClientRect().left))).toBeLessThan(1);
     const box = await drawer.boundingBox();
-    expect(box!.x).toBeGreaterThan(0);
+    expect(box!.width).toBeLessThan(page.viewportSize()!.width);
     expect(box!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1);
     await drawer.getByRole("button", { name: "Fermer le menu" }).click();
     await expect(drawer).toBeHidden();
-    await moreBtn.click();
-    await page.touchscreen.tap(8, 130);
+    await menuButton.click();
+    await page.touchscreen.tap(page.viewportSize()!.width - 8, 130);
     await expect(drawer).toBeHidden();
   });
 
   test("le volet reste utilisable en paysage", async ({ page }) => {
     await page.setViewportSize({width: 700, height: 330});
-    await page.getByRole("button", {name: "Ouvrir le menu Plus"}).click();
+    await page.getByRole("button", {name: "Ouvrir le menu"}).click();
     const drawer = page.getByRole("dialog");
     await drawer.getByText("Déconnexion").scrollIntoViewIfNeeded();
     await expect(drawer.getByText("Déconnexion")).toBeInViewport();
@@ -69,16 +73,16 @@ test.describe("Mobile — Navigation", () => {
     await expect(page).toHaveURL(/\/cerfa$/);
   });
 
-  test("navigation mobile vers Bilan via menu '...'", async ({ page }) => {
+  test("navigation mobile vers Bilan via le menu latéral", async ({ page }) => {
     await page.goto("/dashboard");
-    await page.locator("nav.mobile-nav button").last().click();
+    await page.getByRole("button", { name: "Ouvrir le menu" }).click();
     await page.getByText("Bilan").click();
     await expect(page).toHaveURL(/recapitulatif/);
   });
 
-  test("navigation mobile vers Paramètres via menu '...'", async ({ page }) => {
+  test("navigation mobile vers Paramètres via le menu latéral", async ({ page }) => {
     await page.goto("/dashboard");
-    await page.locator("nav.mobile-nav button").last().click();
+    await page.getByRole("button", { name: "Ouvrir le menu" }).click();
     await page.getByRole("dialog").getByText("Paramètres").click();
     await expect(page).toHaveURL(/parametres/);
   });

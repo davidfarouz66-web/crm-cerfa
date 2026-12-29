@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import BrandMark from "@/components/BrandMark";
 import Link from "next/link";
 import { Loader2, ArrowLeft } from "lucide-react";
 
@@ -29,8 +30,9 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#faf6f0] flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
+        <div className="mb-5 flex justify-center"><BrandMark width={220} /></div>
         <div className="bg-white rounded-2xl shadow-xl p-8">
           <Link href="/login" className="flex items-center gap-2 text-slate-400 hover:text-slate-600 text-sm mb-6 transition-colors">
             <ArrowLeft size={16} /> Retour à la connexion
@@ -58,14 +60,14 @@ export default function ForgotPasswordPage() {
                   <input
                     type="email" required value={email} onChange={e => setEmail(e.target.value)}
                     placeholder="votre@email.fr"
-                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm"
                   />
                 </div>
 
                 {error && <p className="text-sm text-red-600 bg-red-50 px-3 py-2 rounded-lg">{error}</p>}
 
                 <button type="submit" disabled={loading}
-                  className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition-colors disabled:opacity-60 flex items-center justify-center gap-2">
+                  className="w-full bg-brand-600 text-white py-3 rounded-xl font-semibold hover:bg-brand-700 transition-colors disabled:opacity-60 flex items-center justify-center gap-2">
                   {loading && <Loader2 size={16} className="animate-spin" />}
                   {loading ? "Envoi..." : "Envoyer le lien"}
                 </button>

@@ -29,7 +29,7 @@ type LinkData = {
 
 const amounts = [20, 50, 100, 200];
 const inputClass =
-  "mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:ring-2 focus:ring-blue-500";
+  "mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:ring-2 focus:ring-brand-500";
 
 export default function FreeDonationPage({
   params,
@@ -122,7 +122,7 @@ export default function FreeDonationPage({
   if (!data)
     return (
       <main className="flex min-h-screen items-center justify-center bg-slate-50">
-        <Loader2 className="animate-spin text-blue-600" />
+        <Loader2 className="animate-spin text-brand-600" />
       </main>
     );
 
@@ -186,14 +186,14 @@ export default function FreeDonationPage({
                   <button
                     type="button"
                     onClick={() => setFrequency("ponctuel")}
-                    className={`flex min-h-12 items-center justify-center gap-2 rounded-lg text-sm font-bold ${frequency === "ponctuel" ? "bg-white text-blue-700 shadow-sm" : "text-slate-500"}`}
+                    className={`flex min-h-12 items-center justify-center gap-2 rounded-lg text-sm font-bold ${frequency === "ponctuel" ? "bg-white text-brand-700 shadow-sm" : "text-slate-500"}`}
                   >
                     <CreditCard size={17} /> {t("Une fois")}
                   </button>
                   <button
                     type="button"
                     onClick={() => setFrequency("mensuel")}
-                    className={`flex min-h-12 items-center justify-center gap-2 rounded-lg text-sm font-bold ${frequency === "mensuel" ? "bg-white text-violet-700 shadow-sm" : "text-slate-500"}`}
+                    className={`flex min-h-12 items-center justify-center gap-2 rounded-lg text-sm font-bold ${frequency === "mensuel" ? "bg-white text-brand-700 shadow-sm" : "text-slate-500"}`}
                   >
                     <Repeat2 size={17} /> {t("Chaque mois")}
                   </button>
@@ -216,7 +216,7 @@ export default function FreeDonationPage({
                     step="1"
                     value={amount}
                     onChange={(event) => setAmount(event.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-4 py-3 pr-10 text-lg font-bold outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full rounded-xl border border-slate-200 px-4 py-3 pr-10 text-lg font-bold outline-none focus:ring-2 focus:ring-brand-500"
                   />
                   <span className="absolute right-4 top-1/2 -translate-y-1/2 font-bold text-slate-400">
                     €
@@ -254,14 +254,14 @@ export default function FreeDonationPage({
                 <button
                   type="button"
                   onClick={() => field("type", "particulier")}
-                  className={`flex min-h-11 items-center justify-center gap-2 rounded-lg text-sm font-bold ${form.type === "particulier" ? "bg-white text-blue-700 shadow-sm" : "text-slate-500"}`}
+                  className={`flex min-h-11 items-center justify-center gap-2 rounded-lg text-sm font-bold ${form.type === "particulier" ? "bg-white text-brand-700 shadow-sm" : "text-slate-500"}`}
                 >
                   <UserRound size={16} /> {t("Particulier")}
                 </button>
                 <button
                   type="button"
                   onClick={() => field("type", "entreprise")}
-                  className={`flex min-h-11 items-center justify-center gap-2 rounded-lg text-sm font-bold ${form.type === "entreprise" ? "bg-white text-blue-700 shadow-sm" : "text-slate-500"}`}
+                  className={`flex min-h-11 items-center justify-center gap-2 rounded-lg text-sm font-bold ${form.type === "entreprise" ? "bg-white text-brand-700 shadow-sm" : "text-slate-500"}`}
                 >
                   <Building2 size={16} /> {t("Entreprise")}
                 </button>
@@ -435,7 +435,7 @@ export default function FreeDonationPage({
               )}
               <button
                 disabled={loading || !data.paiementDisponible}
-                className="mt-6 flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 text-base font-extrabold text-white shadow-lg shadow-blue-600/20 hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="mt-6 flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 text-base font-extrabold text-white shadow-lg shadow-brand-600/20 hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading ? (
                   <Loader2 size={20} className="animate-spin" />
