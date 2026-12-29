@@ -22,6 +22,7 @@ import {
   Upload,
 } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
+import InstallApp from "@/components/InstallApp";
 import BrandMark from "@/components/BrandMark";
 
 
@@ -84,7 +85,7 @@ export default function MobileNav() {
   return (
     <>
       <header className="border-b border-stone-200 bg-[#faf6f0] pt-[env(safe-area-inset-top)] md:hidden">
-        <div className="grid h-14 grid-cols-[44px_1fr_44px] items-center px-3">
+        <div className="grid h-14 grid-cols-[1fr_minmax(0,148px)_1fr] items-center px-3">
           <button
             type="button"
             aria-expanded={open}
@@ -102,6 +103,7 @@ export default function MobileNav() {
           <Link className="justify-self-center" href="/dashboard" aria-label="Accueil Trouma Pro">
             <BrandMark width={148} />
           </Link>
+          <InstallApp />
         </div>
       </header>
       <dialog

@@ -1,3 +1,4 @@
+import InstallApp from "@/components/InstallApp";
 import BrandMark from "@/components/BrandMark";
 import Link from "next/link";
 import {
@@ -46,9 +47,10 @@ export default function Home() {
     <main className="min-h-screen bg-[#faf6f0] text-brand-950">
       <section className="bg-[#faf6f0] border-b border-stone-200">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
-          <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <Link href="/" className="flex max-w-[58%] items-center gap-2 sm:gap-3">
             <BrandMark width={198} />
           </Link>
+          <InstallApp />
           <div className="flex w-full items-center justify-between gap-2 sm:w-auto">
             <Link href="/espace-donateur" className="text-sm font-bold text-teal-800">Mes CERFA</Link>
             <Link

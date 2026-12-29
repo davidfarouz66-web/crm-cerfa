@@ -5,6 +5,8 @@ import { useState, useSyncExternalStore } from "react";
 const subscribe = () => () => {};
 
 function isInAppBrowser() {
+  if (window.matchMedia("(display-mode: standalone)").matches ||
+      (navigator as Navigator & { standalone?: boolean }).standalone) return false;
   const ua = navigator.userAgent || "";
   return ua.includes("FBAN") || ua.includes("FBAV") ||
     ua.includes("Instagram") ||

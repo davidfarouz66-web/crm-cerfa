@@ -158,3 +158,39 @@ test.describe("Mobile — Authentification", () => {
     await expect(page.locator("nav.mobile-nav")).toBeVisible();
   });
 });
+
+test("installation depuis le bandeau du CRM", async ({ page, browserName }) => {
+  await login(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  const button = page.getByRole("button", { name: "Installer", exact: true });
+  await expect(button).toBeInViewport({ ratio: 1 });
+  await button.click();
+  const dialog = page.getByRole("dialog", { name: "Installer Trouma Pro" });
+  await expect(dialog).toContainText(browserName === "webkit" ? "Partager" : "Chrome");
+  await dialog.getByText("J’ai compris").click();
+  await expect(dialog).toBeHidden();
+});
+
+test("installation native proposée puis bouton masqué", async ({ page }) => {
+  await page.goto("/login");
+  const button = page.getByRole("button", { name: "Installer", exact: true });
+  await expect(button).toBeVisible();
+  await expect.poll(() => page.evaluate(() => {
+    const event = Object.assign(new Event("beforeinstallprompt", { cancelable: true }), {
+      prompt: async () => ({ outcome: "accepted" }),
+    });
+    return !window.dispatchEvent(event);
+  })).toBe(true);
+  await button.click();
+  await expect(button).toBeHidden();
+});
+
+test("aucune invitation dans l’app déjà ouverte", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "standalone", { value: true });
+    Object.defineProperty(navigator, "userAgent", { value: "iPhone Mobile" });
+  });
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Installer" })).toHaveCount(0);
+  await expect(page.getByText("Ouvrir dans votre navigateur")).toHaveCount(0);
+});

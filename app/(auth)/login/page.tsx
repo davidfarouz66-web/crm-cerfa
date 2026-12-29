@@ -1,5 +1,6 @@
 "use client";
 
+import InstallApp from "@/components/InstallApp";
 import BrandMark from "@/components/BrandMark";
 import { useState } from "react";
 import { signIn } from "next-auth/react";
@@ -34,6 +35,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-[#faf6f0] flex items-center justify-center p-4">
       <div className="w-full max-w-md">
+        <div className="flex justify-end md:hidden"><InstallApp /></div>
         <div className="text-center mb-8">
           <h1 className="flex justify-center"><BrandMark width={288} /></h1>
           <p className="text-slate-600">Gestion des dons & reçus fiscaux</p>
