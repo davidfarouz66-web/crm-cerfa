@@ -2,11 +2,11 @@
 
 ## État de cette livraison
 
-Connexion autonome implémentée localement, sans commission. La mise en production nécessite la configuration Connect de la plateforme et la migration ci-dessous. Aucun compte Stripe réel n'a été raccordé et aucun paiement réel n'a été exécuté pendant le développement.
+Connexion autonome, sans commission. La mise en production nécessite la configuration Connect de la plateforme et la migration ci-dessous. Aucun compte Stripe réel n'a été raccordé et aucun paiement réel n'a été exécuté pendant le développement.
 
 ## Parcours association
 
-Dans Paramètres → Paiements, le responsable clique sur **Connecter Stripe**, autorise l'accès sur Stripe, puis revient dans Trouma Pro. Son compte reçoit directement les paiements créés par le CRM. Stripe effectue ensuite les virements vers le compte bancaire de l'association selon ses règles et son calendrier.
+Dans **Liens de paiement** ou **Paramètres → Paiements**, le responsable clique sur **Se connecter à Stripe**, autorise l’accès sur Stripe, puis revient sur ses liens. La connexion active automatiquement le paiement par carte. Stripe doit autoriser les encaissements et les virements. Son compte reçoit directement les paiements créés par le CRM. Stripe effectue ensuite les virements vers le compte bancaire de l'association selon ses règles et son calendrier.
 
 Le flux OAuth répond au besoin de raccorder un compte Stripe existant. Stripe ne recommande pas OAuth comme parcours général pour une nouvelle plateforme ; il reste documenté pour ce cas d'accès à des comptes existants. Il doit être activé et disponible pour le compte plateforme. Un compte contrôlé par une autre plateforme peut nécessiter un compte Stripe distinct. Ce parcours ne garantit pas la réutilisation de n'importe quel compte existant.
 
@@ -37,6 +37,8 @@ Version d'API compatible avec le SDK installé : `2026-06-24.dahlia`. Les factur
 - `checkout.session.completed`
 - `checkout.session.async_payment_succeeded`
 - `invoice.payment_succeeded`
+- `invoice.payment_failed`
+- `charge.refunded`
 - `account.updated`
 - `account.application.deauthorized`
 

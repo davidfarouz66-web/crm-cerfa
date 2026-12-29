@@ -1,3 +1,4 @@
+import { stripeAvailable } from "@/lib/stripe-connect";
 export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
@@ -86,7 +87,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
       organismeEligibleMecenat: association.organismeEligibleMecenat,
     } : null,
     paymentMethods: {
-      stripeReady: values.stripe_enabled === "true" && (stripeConnection ? stripeConnection.status === "connected" && stripeConnection.livemode === (process.env.STRIPE_CONNECT_MODE === "live") && stripeConnection.chargesEnabled && stripeConnection.payoutsEnabled : !!values.stripe_secret_key),
+      stripeReady: stripeAvailable(values, stripeConnection),
       gocardlessReady: values.gocardless_enabled === "true" && (gcConnection?.status === "connected" || !!process.env.GOCARDLESS_ACCESS_TOKEN),
     },
   });

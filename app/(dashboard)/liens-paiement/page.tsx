@@ -1,5 +1,6 @@
 "use client";
 
+import StripeConnectPanel from "@/components/StripeConnectPanel";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Check, Copy, CreditCard, ExternalLink, Link2, Loader2, Plus, Repeat2, ToggleLeft, ToggleRight } from "lucide-react";
@@ -64,10 +65,11 @@ export default function PaymentLinksPage() {
 
   return <div className="mx-auto max-w-6xl p-4 md:p-8">
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div className="flex items-start gap-3"><div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-100 text-brand-700"><Link2 size={21} /></div><div><h1 className="text-2xl font-bold text-slate-900">Liens de paiement</h1><p className="mt-1 text-sm text-slate-500">Encaissez un don immédiatement, sans créer de cause ni de campagne.</p></div></div>
+      <div className="flex items-start gap-3"><div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-100 text-brand-700"><Link2 size={21} /></div><div><h1 className="text-2xl font-bold text-slate-900">Liens de paiement</h1><p className="mt-1 text-sm text-slate-500">Acceptez les dons ponctuels ou mensuels sans créer de campagne.</p></div></div>
       <button onClick={() => setShowForm(!showForm)} className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"><Plus size={17} /> Créer un lien</button>
     </div>
 
+    <div className="mb-5"><StripeConnectPanel linksPage /></div>
     {error && <p role="alert" className="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</p>}
     {showForm && <form onSubmit={create} className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <h2 className="font-bold text-slate-900">Nouveau lien libre</h2><p className="mt-1 text-sm text-slate-500">Le donateur choisira lui-même son montant.</p>

@@ -1,4 +1,4 @@
-import { requirePaymentAdmin, sameOrigin } from "@/lib/stripe-connect";
+import { requirePaymentAdmin, sameOrigin, stripeAvailable } from "@/lib/stripe-connect";
 export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
@@ -42,7 +42,7 @@ export async function GET() {
   result.stripe_connect_exists = String(!!stripeConnection);
   result.stripe_configured = String(!!result.stripe_secret_key);
   result.stripe_webhook_configured = String(!!(result.stripe_webhook_secret || process.env.STRIPE_WEBHOOK_SECRET));
-  result.stripe_ready = String(result.stripe_enabled === "true" && !!result.stripe_secret_key);
+  result.stripe_ready = String(stripeAvailable(result, stripeConnection));
   delete result.stripe_secret_key;
   delete result.stripe_webhook_secret;
   result.gocardless_connected = String(connection?.status === "connected");

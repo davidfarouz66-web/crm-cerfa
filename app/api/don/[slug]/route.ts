@@ -1,3 +1,4 @@
+import { stripeAvailable } from "@/lib/stripe-connect";
 export const dynamic = "force-dynamic";
 
 import { NextResponse } from "next/server";
@@ -15,14 +16,14 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   if (!link || !link.actif) return NextResponse.json({ error: "Ce lien de paiement n'est plus actif." }, { status: 404 });
   const [association, stripe, connection] = await Promise.all([
     prisma.association.findFirst({ where: { tenantId: link.tenantId }, select: { nom: true, logoUrl: true, organismeEligibleMecenat: true } }),
-    prisma.settings.findUnique({ where: { tenantId_key: { tenantId: link.tenantId, key: "stripe_enabled" } } }),
+    prisma.settings.findMany({ where: { tenantId: link.tenantId, key: { in: ["stripe_enabled", "stripe_secret_key"] } }, select: { key: true, value: true } }),
     prisma.stripeConnection.findUnique({ where: { tenantId: link.tenantId } }),
   ]);
   return NextResponse.json({
     ...link,
     tenantId: undefined,
     association: association ? { nom: association.nom, logoUrl: association.logoUrl } : { nom: "Association", logoUrl: null },
-    paiementDisponible: stripe?.value === "true" && (!connection || (connection.status === "connected" && connection.livemode === (process.env.STRIPE_CONNECT_MODE === "live") && connection.chargesEnabled && connection.payoutsEnabled)),
+    paiementDisponible: stripeAvailable(Object.fromEntries(stripe.map(row => [row.key, row.value])), connection),
     recuFiscalDisponible: association?.organismeEligibleMecenat === true,
   });
 }

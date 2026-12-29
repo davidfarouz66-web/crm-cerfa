@@ -58,3 +58,15 @@ export async function stripePaymentContext(tenantId: string) {
   if (!values.stripe_secret_key) throw new Error("Le compte Stripe de l’association n’est pas connecté.");
   return { stripe: new Stripe(decryptSecret(values.stripe_secret_key)), options: {} as Stripe.RequestOptions };
 }
+
+// Public pages use the last Stripe verification. Checkout rechecks with Stripe.
+export function stripeAvailable(
+  settings: Record<string, string>,
+  connection: { status: string; livemode: boolean; chargesEnabled: boolean; payoutsEnabled: boolean } | null,
+) {
+  if (settings.stripe_enabled !== "true") return false;
+  if (!connection) return !!settings.stripe_secret_key;
+  return connectConfigured() && connection.status === "connected"
+    && connection.livemode === (process.env.STRIPE_CONNECT_MODE === "live")
+    && connection.chargesEnabled && connection.payoutsEnabled;
+}

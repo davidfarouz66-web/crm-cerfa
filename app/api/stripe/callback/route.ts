@@ -9,7 +9,7 @@ export async function GET(req: NextRequest) {
   const user = await requirePaymentAdmin();
   if (user instanceof NextResponse) return user;
   const finish = (status: string) => {
-    const res = NextResponse.redirect(`${connectOrigin()}/parametres?tab=paiements&stripe=${status}`);
+    const res = NextResponse.redirect(`${connectOrigin()}/liens-paiement?stripe=${status}`);
     res.cookies.set("stripe_connect_state", "", { path: "/api/stripe", maxAge: 0 });
     return res;
   };

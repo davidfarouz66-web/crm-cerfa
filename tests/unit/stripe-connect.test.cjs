@@ -110,3 +110,47 @@ test("un remboursement conserve son cumul et le reçu du bon espace",async()=>{
  for(const amount_refunded of [500,1000,500,1000])await recordStripeEvent({type:"charge.refunded",data:{object:{currency:"eur",amount_refunded,id:"ch1",payment_intent:"pi_test"}}},"demo");
  assert.equal(saved.cents,1000);assert.equal(saved.receiptId,"c");assert.equal(saved.tenantId,"demo");
 });
+
+test('payment links and galas require an enabled, usable account', () => {
+  const values = { stripe_enabled: 'true' };
+  const manual = { ...values, stripe_secret_key: 'legacy' };
+  const connection = { status: 'connected', livemode: false, chargesEnabled: true, payoutsEnabled: true };
+  const { stripeAvailable } = lib({});
+  assert.equal(stripeAvailable(values, null), false);
+  assert.equal(stripeAvailable(manual, null), true);
+  assert.equal(stripeAvailable(values, connection), true);
+  assert.equal(stripeAvailable({stripe_enabled:'false'}, connection), false);
+  for (const change of [{status:'disconnected'}, {livemode:true}, {chargesEnabled:false}, {payoutsEnabled:false}]) {
+    assert.equal(stripeAvailable(manual, {...connection, ...change}), false);
+  }
+  assert.equal(lib({}, {}, undefined, undefined, { STRIPE_CONNECT_WEBHOOK_SECRET: '' }).stripeAvailable(manual, connection), false);
+});
+
+test('one-off and recurring Checkout sessions target the association without platform fees', async () => {
+  const link = { id:'link', tenantId:'asso-a', actif:true, donMensuelActif:true, donPonctuelActif:true, titre:'Collecte' };
+  const sessions = [];
+  const { POST } = load('app/api/don/[slug]/checkout/route.ts', {
+    '@/lib/db': { prisma: { lienPaiement: { findUnique: async () => link } } },
+    '@/lib/rate-limit': { requestIp:()=>'', checkRateLimit:()=>({allowed:true}) },
+    '@/lib/public-url': { getPublicBaseUrl:()=> 'https://www.trouma-pro.fr' },
+    '@/lib/stripe-connect': { stripePaymentContext:async id => {
+      assert.equal(id,link.tenantId);
+      return { options:{stripeAccount:'acct_a'}, stripe:{checkout:{sessions:{create:async (data,options)=>{
+        assert.equal(options.stripeAccount,'acct_a');
+        sessions.push(data);
+        return {url:'https://checkout.stripe.com/example'};
+      }}}} };
+    } },
+  });
+  for (const frequence of ['ponctuel','mensuel']) {
+    const body = { frequence, montant:12.34, email:'test@example.test', nom:'Test', prenom:'Marie', adresse:'1 rue Test', codePostal:'75001', ville:'Paris', pays:'France' };
+    const res = await POST(new NextRequest('https://www.trouma-pro.fr/api/don/demo/checkout',{method:'POST',body:JSON.stringify(body)}),{params:{slug:'demo'}});
+    assert.equal(res.status,200);
+    const data = sessions.at(-1);
+    assert.equal(data.mode,frequence === 'mensuel' ? 'subscription' : 'payment');
+    assert.equal(data.metadata.tenantId,link.tenantId);
+    assert.equal(data.line_items[0].price_data.unit_amount,1234);
+    assert.equal(data.line_items[0].price_data.currency,'eur');
+    assert.doesNotMatch(JSON.stringify(data),/application_fee|transfer_data/);
+  }
+});
